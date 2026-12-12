@@ -350,6 +350,14 @@
       }
       function paint() {
         var s = curStyle();
+        var echo = document.querySelector('.echo-switch');
+        if (echo) {
+          var ceramic = s === 'porcelain';
+          echo.querySelector('span').textContent = ceramic ? '素瓷 · 晓梦' : '鲸蓝 · 暮声';
+          echo.title = ceramic ? '切换到鲸蓝 · 暮声' : '切换到素瓷 · 晓梦';
+          echo.setAttribute('aria-label', echo.title);
+          echo.removeAttribute('aria-pressed');
+        }
         var isDark = root.classList.contains('dark');
         document.querySelectorAll('[data-style-btn]').forEach(function (b) {
           b.setAttribute('aria-pressed', b.getAttribute('data-style-btn') === s ? 'true' : 'false');
@@ -370,6 +378,14 @@
         else root.setAttribute('data-style', name);
         try { localStorage.setItem('fa-style', name); } catch (e) {}
         paint();
+        document.dispatchEvent(new Event('editionchange'));
+      }
+      var toggle = document.querySelector('.echo-switch');
+      if (toggle && !toggle.dataset.faBound) {
+        toggle.dataset.faBound = '1';
+        toggle.addEventListener('click', function () {
+          setStyle(curStyle() === 'whale' ? 'porcelain' : 'whale');
+        });
       }
       function toggleMode() {
         applyMode(!root.classList.contains('dark'));
@@ -532,10 +548,18 @@
     journal.dataset.layout = view;
     buttons.forEach(button => button.setAttribute('aria-pressed', button.dataset.view === view));
   }
-  try { if (localStorage.getItem('journal-layout') === 'grid') render('grid'); } catch {}
+  const dusk = () => document.documentElement.dataset.style !== 'porcelain';
+  const key = () => dusk() ? 'journal-layout-dusk' : 'journal-layout';
+  function restore() {
+    let view;
+    try { view = localStorage.getItem(key()); } catch {}
+    render(view === 'list' || view === 'grid' ? view : dusk() ? 'grid' : 'list');
+  }
+  restore();
+  document.addEventListener('editionchange', restore);
   buttons.forEach(button => button.addEventListener('click', () => {
     render(button.dataset.view);
-    try { localStorage.setItem('journal-layout', button.dataset.view); } catch {}
+    try { localStorage.setItem(key(), button.dataset.view); } catch {}
   }));
 })();
 
@@ -557,22 +581,4 @@
   }
   updateYear();
   window.addEventListener('scroll', updateYear, {passive:true});
-})();
-
-// Change the illustration independently of the reading mode.
-(function () {
-  const button = document.querySelector('.echo-switch');
-  if (!button) return;
-  const root = document.documentElement;
-  function paint(dusk) {
-    root.dataset.palette = dusk ? 'dusk' : 'dawn';
-    button.setAttribute('aria-pressed', String(dusk));
-    button.querySelector('span').textContent = dusk ? '暮声' : '晓梦';
-    button.title = dusk ? '切换到晓梦配色' : '切换到暮声配色';
-  }
-  paint(root.dataset.palette === 'dusk');
-  button.addEventListener('click', () => {
-    paint(root.dataset.palette !== 'dusk');
-    try { localStorage.setItem('dujuan-palette', root.dataset.palette); } catch {}
-  });
 })();
