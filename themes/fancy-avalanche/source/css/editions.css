@@ -1,0 +1,117 @@
+/* 晓梦 · 纸本随笔 */
+html[data-style=porcelain] {
+  --song:'Source Serif 4','Songti SC','Noto Serif SC',serif;
+  --hairline:color-mix(in srgb,var(--echo) 26%,transparent);
+  --art:url(/images/dujuan.svg?v=6);
+  --paper:#fbf9f1;--ink:#183b34;--quiet:#51685e;--rule:#d5dfd3;--panel:#fffef8da;
+  --wash:#ebd2a337;--mist:#8bcab648;--echo:#09654f;--rose:#a44032;--sky:#d9eee6;
+  &.dark {
+    --paper:#191e1c;--ink:#edf5eb;--quiet:#afc5ba;--rule:#364b43;--panel:#212d29ed;
+    --wash:#684a292f;--mist:#22685438;--echo:#83d9bf;--rose:#ffaf99;--sky:#15352e
+  }
+  & .chapter::before {filter:saturate(.52)}
+  &.dark .chapter::before {filter:brightness(.48) saturate(.52)}
+  & .shelves nav a:is(:hover,[aria-current]) {background:#16594c}
+
+  & .vista {border-radius:5px;box-shadow:none}
+  & .vista h1 {letter-spacing:.16em}
+  & .vista p, & .entry h3, & .journal-bar h2, & main article :is(h1,h2),
+  & .shelf-row span, & main .card-title, & .nav-link {font-family:var(--song)!important}
+  & .vista p {font-size:clamp(14px,1.5vw,19px);letter-spacing:.12em}
+  & body > nav.fixed .nav-link-active {background:none;color:var(--echo)!important;border-radius:0;box-shadow:inset 0 -2px var(--rose)}
+  & body > nav.fixed .nav-link-active::before {display:none}
+  & .journal-bar {border-bottom:3px double var(--hairline);padding-bottom:12px}
+  & .journal-bar h2::before {width:9px;height:9px;border-radius:1px;transform:rotate(45deg);box-shadow:none;margin-bottom:5px}
+  & .entry, & main :is(.article-card,.toc-sticky,.prose,.tag-group,.post-card,.tl-card,.topic-grid a,.shelves section),
+  & main > article > header {border-radius:4px;box-shadow:none}
+  & .journal[data-layout=list] .entries {gap:0}
+  & .journal[data-layout=list] .entry {
+    border:0;border-bottom:1px solid var(--hairline);background:none;padding:24px 0;transform:none
+  }
+  & .entry img {border-radius:4px;box-shadow:none}
+  & .entry .entry-info span {color:var(--rose);background:none;padding:0;letter-spacing:.09em}
+  & .entry h3 {font-weight:600}
+  & .entry:hover h3 {color:var(--echo);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+  & main .terminal-box {border-radius:4px;box-shadow:none;border:1px solid var(--hairline);border-left:3px solid var(--echo);background:var(--panel)}
+  & .terminal-dot {display:none}
+  & .terminal-box .terminal-title {letter-spacing:.06em}
+  & #terminal-form {border-color:var(--hairline)}
+  & .terminal-shortcuts button {border-radius:3px;border-color:var(--hairline)}
+  & main .article-body h2 {border:0;border-bottom:1px solid var(--hairline);padding:0 0 .4em}
+  & main .toc-sticky {border-left:2px solid var(--hairline);background:none}
+}
+
+/* 暮声 · 滨海夜刊 */
+:root:not([data-style=porcelain]) {
+  --art:url(/images/harbor.svg?v=3);
+  --paper:#f5f8ff;--ink:#15294b;--quiet:#506482;--rule:#d6e1f1;
+  --wash:#94cfff4a;--mist:#8197fc35;--panel:#fbfdffed;--echo:#304ea5;--rose:#3859b8;
+  --shade:0 10px 30px -18px #44234c55;
+  &.dark {
+    --paper:#0c1528;--ink:#edf5ff;--quiet:#afc2e3;--rule:#2d4160;--panel:#142641f5;--echo:#a7caff;--rose:#90b9ff;
+    --wash:#16477c50;--mist:#314b8942
+  }
+  & .vista {border:0;border-radius:22px;background:#122342;padding-block:60px;box-shadow:0 18px 35px -22px #371a53aa}
+  & .vista::before {filter:none;background-size:cover;background-position:74% center}
+  & .vista-frost, & .seal {display:none}
+  & .vista h1 {font-family:'PingFang SC','Microsoft YaHei',sans-serif!important;font-weight:900!important;letter-spacing:.035em;color:#fff3dd}
+  & .vista p, & .chapter-note {color:#ffe2ce}
+  & .vista-links :is(a,button) {background:#ffefea18;color:#fff4e7!important;border:1px solid #ffe8d252;border-radius:10px}
+  & .vista-links button {background:#ffb187;color:#321f35!important}
+  & .vista-links :is(a,button):hover {background:#ffe3b9;color:#321f35!important}
+  & body > nav.fixed .nav-link-active {background:var(--ink);color:var(--paper)!important}
+  & body > nav.fixed .nav-link-active::before {background:#ff986e}
+  & .echo-switch {border-radius:10px}
+  & main .terminal-box {
+    --control:#ffffff12;--edge:#ffffff26;--ink:#fff1e7;--echo:#ffc69e;--rose:#ff9478;--link:#ffbd90;
+    background:linear-gradient(110deg,#0e1c36fa,#203e69f5);border-radius:16px;
+    box-shadow:0 14px 28px -20px #271737ad;max-width:none;margin-top:16px
+  }
+  & .terminal-box button:hover {background:#ffffff24}
+  & .journal {max-width:none}
+  & .journal-bar h2::before {width:18px;height:15px;border-radius:0;box-shadow:none;background:linear-gradient(110deg,transparent 20%,var(--rose) 20% 40%,transparent 40% 55%,var(--echo) 55% 75%,transparent 75%)}
+  & .entry {overflow:hidden;border-radius:18px}
+  & .entry .entry-info span {background:color-mix(in srgb,var(--rose) 9%,transparent);color:var(--rose)}
+  & .entry time {font-family:'JetBrains Mono',monospace}
+  & .entry:hover {border-color:var(--echo)}
+  & .entry:hover h3 {color:var(--echo)}
+  & .journal[data-layout=grid] .entry {padding:0;gap:0}
+  & .journal[data-layout=grid] .entry img {border-radius:0;aspect-ratio:2.4;object-position:center 20%}
+  & .journal[data-layout=grid] .entry > div {padding:22px}
+  & .journal[data-layout=list] .entry img {order:-1}
+  & main > article > header {text-align:left;border-bottom:4px solid var(--rose)}
+  & main > article > header h1 {max-width:none;letter-spacing:-.02em;text-align:left}
+  & main > article > header > div.flex {justify-content:flex-start}
+  & main .article-body h2 {border-color:var(--rose)}
+  & .shelves nav a:is(:hover,[aria-current]) {background:#294d93}
+}
+@media(max-width:900px) {
+  :root:not([data-style=porcelain]) .vista {padding:42px 5%}
+  :root:not([data-style=porcelain]) .vista-frost {display:block;backdrop-filter:none;-webkit-backdrop-filter:none;background:#102243aa}
+}
+@media(max-width:700px) {
+  :root:not([data-style=porcelain]) .vista {padding:28px 20px 114px}
+  :root:not([data-style=porcelain]) .vista::before {background-size:670px 201px;background-position:69% bottom}
+  :root:not([data-style=porcelain]) .vista-frost {
+    mask-image:none;background:linear-gradient(#122342 25%,transparent 77%),linear-gradient(90deg,#122342a6,transparent 87%)
+  }
+  :root:not([data-style=porcelain]) .journal[data-layout=grid] .entry > div {padding:16px}
+  html[data-style=porcelain] .vista p {letter-spacing:.03em}
+}
+.journal[data-layout=grid] .entry img {width:100%;height:auto}
+
+/* Shared widgets inherit the same palette as the current edition. */
+html:root {
+  --fa-theme-color:var(--paper);
+  --fa-page:var(--paper); --fa-ink:var(--ink); --fa-border:var(--rule); --fa-muted:var(--quiet);
+  --fa-text:var(--ink); --link:rgb(var(--fa-rgb-700));
+}
+html:root.dark {--link:rgb(var(--fa-rgb-300))}
+html:root .journal-bar button[aria-pressed=true] {color:var(--link)}
+html:root .shelf-row small,html:root main .topic-grid a > div:first-child,
+html:root main .tag-group-icon {background:rgb(var(--fa-rgb-500)/.10);color:var(--link)}
+html:root .echo-switch {letter-spacing:.025em}
+@media(max-width:1080px) and (min-width:768px), (max-width:385px) {
+  html:root .echo-switch svg {display:none}
+  html:root .echo-switch {padding-inline:7px;font-size:12px}
+}

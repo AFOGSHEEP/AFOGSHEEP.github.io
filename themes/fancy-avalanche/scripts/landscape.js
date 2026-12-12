@@ -1,7 +1,7 @@
 // Render the wash and the fine threads once at build time, without a live canvas.
 hexo.extend.generator.register('landscape', function () {
   const scenes = {
-    dujuan: ['#fff3e6','#e7cee1','#8e91c6','#485292','#192e5c','#cb4061'],
+    dujuan: ['#fffaea','#d9ede2','#85b8ac','#39867b','#103f3b','#bc5344'],
     archives: ['#fff4e6','#f4ccbe','#c88c99','#894563','#442848','#d64045'],
     timeline: ['#ebebfc','#d7c9ee','#797dbe','#473875','#152749','#c66699'],
     categories: ['#fbf4e4','#c8e6e0','#7db5bb','#387480','#143b56','#c3595a'],

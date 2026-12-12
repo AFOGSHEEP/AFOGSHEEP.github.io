@@ -361,19 +361,9 @@ main .terminal-box {
   .command-list button {flex-direction:column;align-items:start;gap:0}
 }
 
-/* 晓梦 / 暮声 */
-:root {
-  --wash:#f2c5c964;--mist:#b8b9f473;--echo:#65578e;--rose:#b9405d;
-  --art:url(/images/dujuan.svg?v=5);
-}
-:root[data-palette=dusk] {
-  --wash:#edac945c;--mist:#bd8ac668;--echo:#85395b;--rose:#af344e;
-  --art:url(/images/dusk.svg?v=5);
-}
-html.dark {--echo:#c5c3ff;--rose:#ffa2a6}
-html.dark[data-palette=dusk] {--wash:#702b454a;--mist:#63305f66;--echo:#ffb7cc;--rose:#ffa59e}
+/* Both editions use the active style and the independent light/dark mode. */
 .vista:not(.chapter)::before,main > article > header::before {background-image:var(--art)}
-html[data-palette=dusk] .chapter::before {background-image:var(--art)}
+html:not([data-style=porcelain]) .chapter::before {background-image:var(--art)}
 .vista-frost {background:linear-gradient(105deg,var(--paper),color-mix(in srgb,var(--paper) 55%,transparent) 38%,transparent 62%)}
 .vista::after {opacity:.22}
 body > nav.fixed::after {

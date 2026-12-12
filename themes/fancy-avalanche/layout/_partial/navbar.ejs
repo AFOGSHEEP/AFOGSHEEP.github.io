@@ -66,13 +66,13 @@
       </div>
       <% } %>
       <a href="/" id="nav-site-title" class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 hover:text-accent-500 dark:hover:text-accent-400 transition-colors truncate"><%= config.author %></a>
-      <button type="button" class="echo-switch" aria-label="切换晓梦和暮声配色" aria-pressed="false" title="切换晓梦和暮声配色">
+      <button type="button" class="echo-switch" aria-label="切换鲸蓝与素瓷主题" aria-pressed="false" title="切换鲸蓝与素瓷主题">
         <svg viewBox="0 0 60 26" aria-hidden="true">
           <% [3,5,9,6,15,23,12,7,5,11,18,9,6,3,5].forEach((h,i) => { %>
             <path d="M<%= 2+i*4 %> <%= 13-h/2 %>v<%= h %>" style="--i:<%= i %>"/>
           <% }) %>
         </svg>
-        <span>晓梦</span>
+        <span>鲸蓝 · 暮声</span>
       </button>
     </div>
 
@@ -88,8 +88,8 @@
         <% } %>
         <% if (theme.color_scheme && theme.color_scheme.toggle) { %>
         <div class="hidden lg:flex items-center gap-0.5 p-0.5 rounded-full border border-zinc-200 dark:border-zinc-800 ml-1" role="group" aria-label="界面风格">
-          <button class="style-chip" data-style-btn="whale" aria-label="鲸蓝瓷面" title="鲸蓝瓷面"><span class="style-dot" style="background:#4d6bfe"></span></button>
-          <button class="style-chip" data-style-btn="porcelain" aria-label="素瓷" title="素瓷"><span class="style-dot" style="background:#10a37f"></span></button>
+          <button class="style-chip" data-style-btn="whale" aria-label="鲸蓝 · 暮声" title="鲸蓝 · 暮声"><span class="style-dot" style="background:#4d6bfe"></span></button>
+          <button class="style-chip" data-style-btn="porcelain" aria-label="素瓷 · 晓梦" title="素瓷 · 晓梦"><span class="style-dot" style="background:#10a37f"></span></button>
         </div>
         <button data-mode-toggle class="p-2 rounded-lg text-zinc-400 dark:text-zinc-500 hover:text-zinc-600 dark:hover:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all" aria-label="切换深色/浅色"><i data-mode-icon data-lucide="sun" class="w-4 h-4"></i></button>
         <% } %>
@@ -115,8 +115,8 @@
       </div>
       <div class="mm-label">外观</div>
       <div class="mm-row">
-        <button class="mm-btn mm-chip-whale" data-style-btn="whale" aria-pressed="false"><span class="mm-dot" style="background:#4d6bfe"></span>鲸蓝</button>
-        <button class="mm-btn mm-chip-porcelain" data-style-btn="porcelain" aria-pressed="false"><span class="mm-dot" style="background:#10a37f"></span>素瓷</button>
+        <button class="mm-btn mm-chip-whale" data-style-btn="whale" aria-pressed="false"><span class="mm-dot" style="background:#4d6bfe"></span>鲸蓝 · 暮声</button>
+        <button class="mm-btn mm-chip-porcelain" data-style-btn="porcelain" aria-pressed="false"><span class="mm-dot" style="background:#10a37f"></span>素瓷 · 晓梦</button>
         <button class="mm-btn" data-mode-toggle><i data-mode-icon data-lucide="sun" class="w-3.5 h-3.5"></i>明暗</button>
         <button class="mm-btn" data-font-switch><i data-lucide="type" class="w-3.5 h-3.5"></i>字体</button>
       </div>
