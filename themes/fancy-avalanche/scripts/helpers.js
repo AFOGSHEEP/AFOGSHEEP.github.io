@@ -19,7 +19,7 @@ hexo.extend.helper.register('reading_time', function (content) {
   if (!content) return '1 min';
   const speed = theme.misc && theme.misc.reading_speed ? theme.misc.reading_speed : 300;
   // Strip HTML tags
-  const text = content.replace(/<[^>]+>/g, '');
+  const text = content.replace(/<[^>]+>/g, '').replace(/&#x([0-9a-f]{1,4});/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16)));
   // Count Chinese chars + words
   const chineseChars = (text.match(/[\u4e00-\u9fff]/g) || []).length;
   const englishWords = text.replace(/[\u4e00-\u9fff]/g, '').split(/\s+/).filter(Boolean).length;
@@ -31,7 +31,7 @@ hexo.extend.helper.register('reading_time', function (content) {
 // Word count
 hexo.extend.helper.register('word_count', function (content) {
   if (!content) return 0;
-  const text = content.replace(/<[^>]+>/g, '');
+  const text = content.replace(/<[^>]+>/g, '').replace(/&#x([0-9a-f]{1,4});/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16)));
   const chineseChars = (text.match(/[\u4e00-\u9fff]/g) || []).length;
   const englishWords = text.replace(/[\u4e00-\u9fff]/g, '').split(/\s+/).filter(Boolean).length;
   return chineseChars + englishWords;
@@ -40,7 +40,7 @@ hexo.extend.helper.register('word_count', function (content) {
 // Truncate excerpt
 hexo.extend.helper.register('truncate_excerpt', function (content, length) {
   if (!content) return '';
-  const text = content.replace(/<[^>]+>/g, '');
+  const text = content.replace(/<[^>]+>/g, '').replace(/&#x([0-9a-f]{1,4});/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16)));
   const limit = length || 200;
   if (text.length <= limit) return text;
   return text.slice(0, limit) + '...';
@@ -48,6 +48,7 @@ hexo.extend.helper.register('truncate_excerpt', function (content, length) {
 
 // Background config resolver
 hexo.extend.helper.register('get_background_config', function (page) {
+  const theme = this.theme || hexo.theme.config;
   const bg = theme.background || {};
   // Check page-specific override
   if (page && page.background) {

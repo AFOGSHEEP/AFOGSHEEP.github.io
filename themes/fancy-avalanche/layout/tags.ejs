@@ -1,5 +1,5 @@
+<%- partial('_partial/chapter', {scene:'tags', title:'标签', icon:'tags', note:site.tags.length+' 个标签'}) %>
 <div data-aos="fade-up" class="max-w-4xl mx-auto">
-  <h1 class="text-center text-3xl font-bold mb-12"><%= __('tags') %></h1>
   <% var groups = theme.tag_groups || []; %>
   <% var byName = {}; site.tags.each(function(t){ byName[t.name] = t; }); %>
   <% var assigned = {}; %>

@@ -5,16 +5,16 @@
   var hasToc = tocContent && tocContent.trim().length > 0;
 %>
 
-<article class="max-w-6xl mx-auto pt-8 px-4 sm:px-6 lg:px-8">
+<article class="reading-page mx-auto">
 
   <header class="text-center mb-10">
     <h1 class="text-3xl sm:text-4xl font-bold mb-4" data-aos="fade-down"><%= page.title %></h1>
-    <div class="flex justify-center items-center flex-wrap gap-4 text-sm text-zinc-400 dark:text-zinc-500" data-aos="fade-up" data-aos-delay="100">
+    <div class="flex justify-center items-center flex-wrap gap-4 text-sm" data-aos="fade-up" data-aos-delay="100">
       <span class="inline-flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5"></i> <%= format_date(page.date, 'date') %></span>
       <% if (page.categories && page.categories.length > 0) { %><span class="inline-flex items-center gap-1"><i data-lucide="folder" class="w-3.5 h-3.5"></i><% var cats = page.categories.toArray ? page.categories.toArray() : (page.categories.data || []); cats.forEach(function(c, idx) { %><a href="<%= url_for(c.path) %>" class="text-accent-500 hover:text-accent-600"><%= c.name %></a><% if (idx < cats.length-1) { %>, <% } %><% }) %></span><% } %>
       <% if (theme.misc && theme.misc.word_count && page.content) { %><span class="inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> <%= reading_time(page.content) %></span><span class="inline-flex items-center gap-1"><i data-lucide="type" class="w-3.5 h-3.5"></i> <%= word_count(page.content) %> 字</span><% } %>
       <% if (theme.components && theme.components.view_counter) { %><span id="busuanzi_container_page_pv" class="inline-flex items-center gap-1" style="display:none"><i data-lucide="eye" class="w-3.5 h-3.5"></i> 阅读 <span id="busuanzi_value_page_pv"></span> 次</span><% } %>
-      <button onclick="copyPostLink()" class="inline-flex items-center gap-1 text-sm text-zinc-400 dark:text-zinc-500 hover:text-accent-500 dark:hover:text-accent-400 transition-colors bg-transparent border-0 cursor-pointer" aria-label="复制链接"><i data-lucide="link" class="w-3.5 h-3.5"></i> 复制链接</button>
+      <button onclick="copyPostLink()" class="inline-flex items-center gap-1 text-sm hover:text-accent-500 dark:hover:text-accent-400 transition-colors bg-transparent border-0 cursor-pointer" aria-label="复制链接"><i data-lucide="link" class="w-3.5 h-3.5"></i> 复制链接</button>
     </div>
     <% var cover = post_cover(page); if (cover) { %><img src="<%= cover %>" alt="<%= page.title %>" class="w-full h-auto rounded-xl mt-6" data-aos="fade-up" data-aos-delay="200"><% } %>
   </header>

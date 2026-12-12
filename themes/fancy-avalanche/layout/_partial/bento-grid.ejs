@@ -1,10 +1,31 @@
-<% if (page.posts && page.posts.length > 0) { %>
-<div class="bento-grid">
-  <% page.posts.each(function(post, idx) { %><%- partial('_partial/post-card', { post: post, isIndex: true, idx: idx }) %><% }) %>
-</div>
-<% } else { %>
-<div class="text-center py-20 text-[var(--c-text3)]">
-  <i data-lucide="file-text" class="w-12 h-12 mx-auto mb-4 opacity-30"></i>
-  <p class="text-lg">还没有文章</p>
-</div>
-<% } %>
+<section class="journal">
+  <div class="journal-bar">
+    <h2>最新文章</h2>
+    <div role="group" aria-label="文章布局">
+      <button data-view="list" aria-label="列表视图" title="列表视图" aria-pressed="true"><i data-lucide="list"></i></button>
+      <button data-view="grid" aria-label="网格视图" title="网格视图" aria-pressed="false"><i data-lucide="layout-grid"></i></button>
+    </div>
+  </div>
+  <div class="entries">
+    <% page.posts.each(function(post, idx) {
+      const cover = post_cover(post);
+      const category = post.categories.first();
+      const excerpt = post.excerpt || post.description || post.content || '';
+    %>
+      <a class="entry" href="<%= url_for(post.path) %>">
+        <% if (cover) { %><img src="<%= cover %>" alt="" loading="<%= idx < 2 ? 'eager' : 'lazy' %>"><% } %>
+        <div>
+          <div class="entry-info">
+            <% if (post.top) { %><span>置顶</span><% } %>
+            <% if (category) { %><span><%= category.name %></span><% } %>
+            <time datetime="<%= date(post.date,'YYYY-MM-DD') %>"><%= date(post.date,'YYYY.MM.DD') %></time>
+            <% if (theme.misc.word_count && post.content) { %><small><i data-lucide="clock"></i><%= reading_time(post.content) %></small><% } %>
+          </div>
+          <h3><%= post.title %></h3>
+          <% if (theme.homepage.excerpt_method !== 'none') { %><p><%= truncate_excerpt(strip_html(excerpt).replace(/https?:\/\/\S+/g,'').replace(/\s+/g,' ').trim(), theme.homepage.excerpt_length || 160) %></p><% } %>
+        </div>
+      </a>
+    <% }) %>
+    <% if (!page.posts.length) { %><p>还没有文章</p><% } %>
+  </div>
+</section>

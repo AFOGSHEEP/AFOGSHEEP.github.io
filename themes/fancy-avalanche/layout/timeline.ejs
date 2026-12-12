@@ -1,5 +1,5 @@
+<%- partial('_partial/chapter', {scene:'timeline', title:'时间轴', icon:'history', note:date(site.posts.sort('date',1).first().date,'YYYY 年 M 月')+' 至今'}) %>
 <div data-aos="fade-up" class="max-w-4xl mx-auto">
-  <h1 class="text-center text-3xl font-bold mb-12"><%= page.title || __('archives') %></h1>
   <% var posts = site.posts.sort('date', -1); var cy = null; %>
   <div class="timeline-page">
     <% posts.each(function(post) {

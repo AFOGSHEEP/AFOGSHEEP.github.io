@@ -3,7 +3,7 @@
 <meta name="theme-color" content="#e9ecf1">
 <script>
 /* pre-paint boot: apply saved style theme (鲸蓝/素瓷) + light/dark before first paint */
-(function(){try{var s=localStorage.getItem('fa-style');if(s==='porcelain')document.documentElement.setAttribute('data-style','porcelain');if(localStorage.getItem('theme')!=='light')document.documentElement.classList.add('dark');}catch(e){}})();
+(function(){try{if(localStorage.getItem('dujuan-palette')==='dusk')document.documentElement.dataset.palette='dusk';var s=localStorage.getItem('fa-style');if(s==='porcelain')document.documentElement.setAttribute('data-style','porcelain');if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}})();
 </script>
 <title><%= page.title ? page.title + ' | ' + config.title : config.title %></title>
 <% if (page.description || config.description) { %><meta name="description" content="<%= page.description || config.description %>"><% } %>
@@ -24,7 +24,7 @@
 <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 
 <!-- Tailwind — precompiled at build time (was: runtime CDN JIT compiler, the top jank source) -->
-<link rel="stylesheet" href="/css/tailwind.css">
+<link rel="stylesheet" href="/css/tailwind.css?v=2">
 
 <!-- Fonts — self-hosted latin (zero cross-origin in default view) -->
 <link rel="stylesheet" href="/fonts/fonts.css">
@@ -35,5 +35,6 @@
 
 <!-- Custom CSS (theme variables + components) -->
 <link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/journal.css?v=5">
 
 <% if (theme.custom && theme.custom.css) { theme.custom.css.forEach(function(p) { %><link rel="stylesheet" href="<%= p %>"><% }) } %>
