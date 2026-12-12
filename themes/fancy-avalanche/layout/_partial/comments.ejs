@@ -1,47 +1,62 @@
-<% if (theme.comment && theme.comment.enable && theme.comment.giscus && theme.comment.giscus.repo && theme.comment.giscus.repo_id) { %>
-<div class="article-card mt-12" id="comments" data-aos="fade-up">
-  <div class="flex items-center gap-2 text-sm uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+<%
+const g = theme.comment && theme.comment.enable && theme.comment.giscus;
+if (g && g.repo && g.repo_id && g.category_id && page.comment !== false && page.comments !== false) {
+  const base = 'https://github.com/' + g.repo + '/discussions';
+  const term = discussion_key(page.path);
+  const title = (page.title || config.title).slice(0,120) + ' [' + term + ']';
+  const link = config.url.replace(/\/$/, '') + url_for(page.path).replace(/index\.html$/, '');
+  const create = base + '/new?category=' + encodeURIComponent(g.category.toLowerCase()) +
+    '&title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(link + '\n\n');
+%>
+<section class="article-card mt-12" id="comments" aria-label="评论" style="scroll-margin-top:90px">
+  <div class="flex items-center gap-2 font-semibold">
     <i data-lucide="message-circle" class="w-4 h-4"></i> 评论
   </div>
-  <div id="giscus-container" class="mt-4"></div>
-  <script data-fa-giscus-init>
-    (function () {
-      var g = <%- JSON.stringify(theme.comment.giscus) %>;
-      function giscusTheme(t) {
-        if (!t) return null;
-        // 站内路径需要转成绝对 URL（iframe 内相对路径会解析到 giscus.app）
-        return t.charAt(0) === '/' ? '<%= config.url %>' + t : t;
-      }
-      window.__faGiscusThemes = {
-        light: giscusTheme(g.theme_light) || 'light',
-        dark: giscusTheme(g.theme_dark) || 'transparent_dark'
+  <div id="discussion-links" class="mt-4 text-sm">
+    <div>使用 GitHub 账号参与这篇文章的讨论。</div>
+    <div class="flex items-center flex-wrap gap-4 mt-4">
+      <a href="<%= create %>" target="_blank" rel="noopener noreferrer">在 GitHub 留言 ↗</a>
+      <a href="<%= base %>?discussions_q=<%= encodeURIComponent('in:title "' + term + '"') %>" target="_blank" rel="noopener noreferrer">查找已有讨论 ↗</a>
+    </div>
+  </div>
+  <div class="giscus mt-4" id="giscus-container" hidden></div>
+  <script defer src="https://giscus.app/client.js"
+    data-repo="<%= g.repo %>" data-repo-id="<%= g.repo_id %>"
+    data-category="<%= g.category %>" data-category-id="<%= g.category_id %>"
+    data-mapping="<%= g.mapping %>" data-term="<%= term %>" data-strict="<%= g.strict %>"
+    data-reactions-enabled="<%= g.reactions %>" data-emit-metadata="1"
+    data-input-position="<%= g.input_position %>" data-lang="<%= g.lang %>"
+    data-theme="preferred_color_scheme" crossorigin="anonymous"></script>
+  <script>
+    (() => {
+      const host = document.getElementById('giscus-container');
+      const links = document.getElementById('discussion-links');
+      const origin = 'https://giscus.app';
+      const themes = <%- JSON.stringify([g.theme_light || 'light',g.theme_dark || 'transparent_dark']) %>;
+      window.__faGiscusSync = () => {
+        const frame = host.querySelector('iframe');
+        if (!frame) return;
+        let theme = themes[document.documentElement.classList.contains('dark') ? 1 : 0];
+        if (theme.startsWith('/')) theme = new URL(theme, '<%= config.url %>').href;
+        frame.contentWindow.postMessage({giscus:{setConfig:{theme}}}, origin);
       };
-      var s = document.createElement('script');
-      s.src = 'https://giscus.app/client.js';
-      s.setAttribute('data-repo', g.repo);
-      s.setAttribute('data-repo-id', g.repo_id);
-      s.setAttribute('data-category', g.category);
-      s.setAttribute('data-category-id', g.category_id);
-      s.setAttribute('data-mapping', g.mapping || 'pathname');
-      s.setAttribute('data-strict', g.strict || '0');
-      s.setAttribute('data-reactions-enabled', g.reactions == null ? '1' : String(g.reactions));
-      s.setAttribute('data-emit-metadata', '0');
-      s.setAttribute('data-input-position', g.input_position || 'bottom');
-      s.setAttribute('data-theme', document.documentElement.classList.contains('dark')
-        ? window.__faGiscusThemes.dark : window.__faGiscusThemes.light);
-      s.setAttribute('data-lang', g.lang || 'zh-CN');
-      s.crossOrigin = 'anonymous';
-      s.async = true;
-      document.getElementById('giscus-container').appendChild(s);
-
-      window.__faGiscusSync = function () {
-        var iframe = document.querySelector('iframe.giscus-frame');
-        if (!iframe || !window.__faGiscusThemes) return;
-        var t = document.documentElement.classList.contains('dark')
-          ? window.__faGiscusThemes.dark : window.__faGiscusThemes.light;
-        iframe.contentWindow.postMessage({ giscus: { setConfig: { theme: t } } }, 'https://giscus.app');
-      };
+      // A new article has no discussion until its first comment.
+      let synced = false;
+      window.addEventListener('message', event => {
+        if (event.origin !== origin || event.source !== host.querySelector('iframe')?.contentWindow) return;
+        const message = event.data?.giscus;
+        if (!message) return;
+        if (!synced) {
+          synced = true;
+          window.__faGiscusSync();
+        }
+        if (message.error || 'discussion' in message) {
+          const failed = !!message.error && !/Discussion not found/i.test(message.error);
+          host.hidden = failed;
+          links.hidden = !failed;
+        }
+      });
     })();
   </script>
-</div>
+</section>
 <% } %>

@@ -83,3 +83,8 @@ hexo.extend.helper.register('post_cover', function (post) {
   }
   return '';
 });
+
+// Distinguish duplicate titles and keep the discussion stable across title edits.
+hexo.extend.helper.register('discussion_key', function (path) {
+  return 'dujuan-' + require('crypto').createHash('sha256').update(path).digest('hex').slice(0, 12);
+});

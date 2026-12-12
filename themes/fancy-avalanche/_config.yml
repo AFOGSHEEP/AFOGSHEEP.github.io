@@ -89,10 +89,10 @@ comment:
   # Giscus 配置
   giscus:
     repo: AFOGSHEEP/AFOGSHEEP.github.io
-    repo_id: 'R_testdummy'   # 在 https://giscus.app 获取
-    category: Announcements
-    category_id: 'DIC_testdummy'
-    mapping: pathname
+    repo_id: 'R_kgDOLbaltA'
+    category: General
+    category_id: 'DIC_kwDOLbaltM4DNSlk'
+    mapping: specific
     strict: 0
     reactions: 1
     input_position: bottom
