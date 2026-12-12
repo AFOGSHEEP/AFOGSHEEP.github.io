@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#e9ecf1">
 <script>
 /* pre-paint boot: apply saved style theme (鲸蓝/素瓷) + light/dark before first paint */
-(function(){try{var s=localStorage.getItem('fa-style');if(s==='porcelain')document.documentElement.setAttribute('data-style','porcelain');if(localStorage.getItem('theme')!=='light')document.documentElement.classList.add('dark');}catch(e){}})();
+(function(){try{if(localStorage.getItem('dujuan-palette')==='dusk')document.documentElement.dataset.palette='dusk';var s=localStorage.getItem('fa-style');if(s==='porcelain')document.documentElement.setAttribute('data-style','porcelain');if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}})();
 </script>
 <title>合并两个有序链表 | 杜鹃声</title>
 <meta name="description" content="AAAFORGE的技术博客">
@@ -26,7 +26,7 @@
 <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 
 <!-- Tailwind — precompiled at build time (was: runtime CDN JIT compiler, the top jank source) -->
-<link rel="stylesheet" href="/css/tailwind.css">
+<link rel="stylesheet" href="/css/tailwind.css?v=2">
 
 <!-- Fonts — self-hosted latin (zero cross-origin in default view) -->
 <link rel="stylesheet" href="/fonts/fonts.css">
@@ -37,6 +37,7 @@
 
 <!-- Custom CSS (theme variables + components) -->
 <link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/journal.css?v=5">
 
 
 <meta name="generator" content="Hexo 7.3.0"></head>
@@ -44,21 +45,6 @@
 
   
 
-
-
-
-<div class="ambient-bg" aria-hidden="true">
-  <div class="ambient-blob ab-1"></div>
-  <div class="ambient-blob ab-2"></div>
-  <div class="ambient-blob ab-3"></div>
-  <div class="ambient-blob ab-4"></div>
-  <div class="ambient-blob ab-5"></div>
-  
-  <canvas id="ambient-gl" class="ambient-gl"></canvas>
-  <script id="ambient-cfg" type="application/json">{ "flow": true, "interactive": true }</script>
-  
-  <div class="ambient-grain"></div>
-</div>
 
 
 
@@ -83,7 +69,7 @@
             
             <span>文章 <b>60</b></span>
             <span class="avatar-pop-dot">·</span>
-            <span>已运行 <b>947</b> 天</span>
+            <span>已运行 <b>968</b> 天</span>
             <span class="avatar-pop-dot">·</span>
             <span>标签 <b>67</b></span>
           </div>
@@ -97,52 +83,19 @@
               
               <div class="avatar-pop-heat-col">
                 
-                <span class="avatar-pop-cell h0" title="2026-06-29 · 0 篇"></span>
-                <span class="avatar-pop-cell h0" title="2026-06-30 · 0 篇"></span>
-                <span class="avatar-pop-cell h0" title="2026-07-01 · 0 篇"></span>
-                <span class="avatar-pop-cell h0" title="2026-07-02 · 0 篇"></span>
-                <span class="avatar-pop-cell h0" title="2026-07-03 · 0 篇"></span>
-                <span class="avatar-pop-cell h0" title="2026-07-04 · 0 篇"></span>
-                <span class="avatar-pop-cell h0" title="2026-07-05 · 0 篇"></span>
-              </div>
-              
-              <div class="avatar-pop-heat-col">
-                
-                <span class="avatar-pop-cell h0" title="2026-07-06 · 0 篇"></span>
-                <span class="avatar-pop-cell h0" title="2026-07-07 · 0 篇"></span>
-                <span class="avatar-pop-cell h0" title="2026-07-08 · 0 篇"></span>
-                <span class="avatar-pop-cell h0" title="2026-07-09 · 0 篇"></span>
-                <span class="avatar-pop-cell h0" title="2026-07-10 · 0 篇"></span>
-                <span class="avatar-pop-cell h0" title="2026-07-11 · 0 篇"></span>
-                <span class="avatar-pop-cell h0" title="2026-07-12 · 0 篇"></span>
-              </div>
-              
-              <div class="avatar-pop-heat-col">
-                
-                <span class="avatar-pop-cell h0" title="2026-07-13 · 0 篇"></span>
-                <span class="avatar-pop-cell h0" title="2026-07-14 · 0 篇"></span>
-                <span class="avatar-pop-cell h0" title="2026-07-15 · 0 篇"></span>
-                <span class="avatar-pop-cell h0" title="2026-07-16 · 0 篇"></span>
-                <span class="avatar-pop-cell h0" title="2026-07-17 · 0 篇"></span>
-                <span class="avatar-pop-cell h0" title="2026-07-18 · 0 篇"></span>
-                <span class="avatar-pop-cell h0" title="2026-07-19 · 0 篇"></span>
-              </div>
-              
-              <div class="avatar-pop-heat-col">
-                
                 <span class="avatar-pop-cell h0" title="2026-07-20 · 0 篇"></span>
                 <span class="avatar-pop-cell h0" title="2026-07-21 · 0 篇"></span>
                 <span class="avatar-pop-cell h0" title="2026-07-22 · 0 篇"></span>
                 <span class="avatar-pop-cell h0" title="2026-07-23 · 0 篇"></span>
                 <span class="avatar-pop-cell h0" title="2026-07-24 · 0 篇"></span>
-                <span class="avatar-pop-cell h1" title="2026-07-25 · 1 篇"></span>
-                <span class="avatar-pop-cell h0" title="2026-07-26 · 0 篇"></span>
+                <span class="avatar-pop-cell h0" title="2026-07-25 · 0 篇"></span>
+                <span class="avatar-pop-cell h1" title="2026-07-26 · 1 篇"></span>
               </div>
               
               <div class="avatar-pop-heat-col">
                 
-                <span class="avatar-pop-cell h1" title="2026-07-27 · 2 篇"></span>
-                <span class="avatar-pop-cell h0" title="2026-07-28 · 0 篇"></span>
+                <span class="avatar-pop-cell h0" title="2026-07-27 · 0 篇"></span>
+                <span class="avatar-pop-cell h1" title="2026-07-28 · 2 篇"></span>
                 <span class="avatar-pop-cell h0" title="2026-07-29 · 0 篇"></span>
                 <span class="avatar-pop-cell h0" title="2026-07-30 · 0 篇"></span>
                 <span class="avatar-pop-cell h0" title="2026-07-31 · 0 篇"></span>
@@ -254,8 +207,8 @@
                 <span class="avatar-pop-cell h1" title="2026-10-05 · 1 篇"></span>
                 <span class="avatar-pop-cell h0" title="2026-10-06 · 0 篇"></span>
                 <span class="avatar-pop-cell h0" title="2026-10-07 · 0 篇"></span>
-                <span class="avatar-pop-cell h1" title="2026-10-08 · 2 篇"></span>
-                <span class="avatar-pop-cell h0" title="2026-10-09 · 0 篇"></span>
+                <span class="avatar-pop-cell h1" title="2026-10-08 · 1 篇"></span>
+                <span class="avatar-pop-cell h1" title="2026-10-09 · 1 篇"></span>
                 <span class="avatar-pop-cell h0" title="2026-10-10 · 0 篇"></span>
                 <span class="avatar-pop-cell h0" title="2026-10-11 · 0 篇"></span>
               </div>
@@ -322,7 +275,40 @@
                 <span class="avatar-pop-cell h0" title="2026-11-18 · 0 篇"></span>
                 <span class="avatar-pop-cell h0" title="2026-11-19 · 0 篇"></span>
                 <span class="avatar-pop-cell h0" title="2026-11-20 · 0 篇"></span>
-                <span class="avatar-pop-cell h0" title="2026-11-21 · 0 篇"></span><span class="avatar-pop-cell"></span>
+                <span class="avatar-pop-cell h0" title="2026-11-21 · 0 篇"></span>
+                <span class="avatar-pop-cell h0" title="2026-11-22 · 0 篇"></span>
+              </div>
+              
+              <div class="avatar-pop-heat-col">
+                
+                <span class="avatar-pop-cell h0" title="2026-11-23 · 0 篇"></span>
+                <span class="avatar-pop-cell h0" title="2026-11-24 · 0 篇"></span>
+                <span class="avatar-pop-cell h0" title="2026-11-25 · 0 篇"></span>
+                <span class="avatar-pop-cell h0" title="2026-11-26 · 0 篇"></span>
+                <span class="avatar-pop-cell h0" title="2026-11-27 · 0 篇"></span>
+                <span class="avatar-pop-cell h0" title="2026-11-28 · 0 篇"></span>
+                <span class="avatar-pop-cell h0" title="2026-11-29 · 0 篇"></span>
+              </div>
+              
+              <div class="avatar-pop-heat-col">
+                
+                <span class="avatar-pop-cell h0" title="2026-11-30 · 0 篇"></span>
+                <span class="avatar-pop-cell h0" title="2026-12-01 · 0 篇"></span>
+                <span class="avatar-pop-cell h0" title="2026-12-02 · 0 篇"></span>
+                <span class="avatar-pop-cell h0" title="2026-12-03 · 0 篇"></span>
+                <span class="avatar-pop-cell h0" title="2026-12-04 · 0 篇"></span>
+                <span class="avatar-pop-cell h0" title="2026-12-05 · 0 篇"></span>
+                <span class="avatar-pop-cell h0" title="2026-12-06 · 0 篇"></span>
+              </div>
+              
+              <div class="avatar-pop-heat-col">
+                
+                <span class="avatar-pop-cell h0" title="2026-12-07 · 0 篇"></span>
+                <span class="avatar-pop-cell h0" title="2026-12-08 · 0 篇"></span>
+                <span class="avatar-pop-cell h0" title="2026-12-09 · 0 篇"></span>
+                <span class="avatar-pop-cell h0" title="2026-12-10 · 0 篇"></span>
+                <span class="avatar-pop-cell h0" title="2026-12-11 · 0 篇"></span>
+                <span class="avatar-pop-cell h0" title="2026-12-12 · 0 篇"></span><span class="avatar-pop-cell"></span>
               </div>
               
             </div>
@@ -348,7 +334,7 @@
           <div class="avatar-pop-actions">
             <a class="avatar-pop-link avatar-pop-link-primary" href="/"><i data-lucide="home" class="avatar-pop-ico"></i><span>回首页</span></a>
             
-            <button class="avatar-pop-link" onclick="randomPost(this)" title="随机读一篇" data-pool='["/2026/10/08/2026-10-08-AI%E5%BC%80%E7%AE%B1%E6%95%99%E5%AE%A4/","/2026/07/27/Leetcode_K%E4%B8%AA%E4%B8%80%E7%BB%84%E7%BF%BB%E8%BD%AC%E9%93%BE%E8%A1%A8/","/2025/02/28/Leetcode_%E4%B8%80%E5%91%A8%E5%88%B7%E9%A2%98/","/2025/02/28/Leetcode_%E4%B8%89%E6%95%B0%E4%B9%8B%E5%92%8C/","/2025/02/28/Leetcode_%E4%B8%A4%E6%95%B0%E4%B9%8B%E5%92%8C/","/2025/02/28/Leetcode_%E4%B8%A4%E6%95%B0%E7%9B%B8%E5%8A%A0/","/2026/08/09/Leetcode_%E5%88%A0%E9%99%A4%E6%8E%92%E5%BA%8F%E6%95%B0%E7%BB%84%E4%B8%AD%E7%9A%84%E9%87%8D%E5%A4%8D%E9%A1%B9/","/2025/02/28/Leetcode_%E5%88%A4%E6%96%AD%E6%95%B4%E6%95%B0%E5%9B%9E%E6%96%87/","/2025/02/28/Leetcode_%E5%90%88%E5%B9%B6%E4%B8%A4%E4%B8%AA%E6%9C%89%E5%BA%8F%E9%93%BE%E8%A1%A8/","/2025/02/28/Leetcode_%E5%9B%9B%E6%95%B0%E4%B9%8B%E5%92%8C/","/2025/02/28/Leetcode_%E5%AF%BB%E6%89%BE%E4%B8%A4%E4%B8%AA%E6%AD%A3%E5%BA%8F%E6%95%B0%E7%BB%84%E7%9A%84%E4%B8%AD%E4%BD%8D%E6%95%B0/","/2025/02/28/Leetcode_%E6%8B%AC%E5%8F%B7%E7%94%9F%E6%88%90/","/2025/02/28/Leetcode_%E6%97%A0%E9%87%8D%E5%A4%8D%E5%AD%97%E7%AC%A6%E7%9A%84%E6%9C%80%E9%95%BF%E5%AD%90%E4%B8%B2/","/2025/02/28/Leetcode_%E6%9C%80%E9%95%BF%E5%85%AC%E5%85%B1%E5%89%8D%E7%BC%80/","/2025/02/28/Leetcode_%E6%9C%80%E9%95%BF%E5%9B%9E%E6%96%87%E5%AD%90%E4%B8%B2/","/2025/02/28/Leetcode_%E6%9C%89%E6%95%88%E7%9A%84%E6%8B%AC%E5%8F%B7/","/2025/02/28/Leetcode_%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F%E5%8C%B9%E9%85%8D/","/2025/02/28/Leetcode_%E7%9B%9B%E6%9C%80%E5%A4%9A%E6%B0%B4%E7%9A%84%E5%AE%B9%E5%99%A8/","/2024/09/16/OLD_1.%20%E6%95%B0%E6%8D%AE%E5%BA%93/","/2024/05/07/OLD_2024-05-07-%E7%B1%BB%E7%9A%84%E4%BC%98%E5%8C%96%E5%AD%A6%E4%B9%A0/","/2024/05/07/OLD_2024-5-7-%E6%8A%BD%E8%B1%A1%E5%85%A5%E9%97%A8/","/2025/01/09/OLD_Assembly%20Crash%20Course%20record/","/2024/11/10/OLD_Compute%20101%20record/","/2024/11/19/OLD_PCB/","/2024/04/23/OLD_STL%E7%AE%97%E6%B3%95%E6%B6%89%E7%8C%8E/","/2024/04/25/OLD_XYCTF%20WP/","/2024/04/17/OLD_bashshell%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4/","/2025/01/17/OLD_embryogdb%20record/","/2025/02/28/OLD_building_web_server_record/","/2024/07/23/OLD_%E4%B8%8E%E5%AD%A6%E4%B9%A0%E7%9B%B8%E5%85%B3%E7%9A%84%E6%8A%80%E5%B7%A7/","/2024/05/01/OLD_%E5%9B%9E%E6%96%87%E5%88%A4%E6%96%AD/","/2024/06/30/OLD_%E5%AD%A6%E4%B9%A0%E7%AE%97%E6%B3%95%E7%9A%84%E5%AE%9E%E7%8E%B0/","/2025/01/25/OLD_%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%9E%84%E7%AD%91/","/2024/07/15/OLD_%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%9A%84%E5%AD%A6%E4%B9%A0/","/2024/07/17/OLD_%E8%AF%AF%E5%B7%AE%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD%E6%B3%95/","/2025/01/13/OLD_%E8%BD%AC%E8%BD%BD%E7%9A%84pwntools%E5%9F%BA%E6%9C%AC%E7%94%A8%E6%B3%95/","/2024/09/28/OLD_%E9%80%92%E5%BD%92%E5%B0%8F%E8%B0%88/","/2025/01/05/OLD_%E9%85%8D%E7%BD%AEwsl%E5%9B%BE%E5%BD%A2%E7%95%8C%E9%9D%A2/","/2025/02/28/PwnCollege_building_a_web_server/","/2025/02/28/PwnCollege_level1/","/2026/07/25/%E4%B8%A4%E4%B8%A4%E4%BA%A4%E6%8D%A2%E9%93%BE%E8%A1%A8%E4%B8%AD%E7%9A%84%E8%8A%82%E7%82%B9/","/2025/02/28/PwnCollege_sniffing%20input/","/2026/10/03/%E6%8A%80%E6%9C%AF_ClaudeCode%E5%B7%A5%E5%85%B7%E5%A4%B1%E8%B8%AA%E6%A1%88/","/2026/09/10/%E6%8A%80%E6%9C%AF_DSH%E8%B7%A8%E8%AE%BE%E5%A4%87%E6%B5%8F%E8%A7%88%E5%99%A8%E4%B8%B2%E8%81%94/","/2026/09/12/%E6%8A%80%E6%9C%AF_dsh%E6%A0%B8%E5%BF%83%E5%8D%87%E7%BA%A7%E4%BA%8B%E6%95%85%E5%A4%8D%E7%9B%98/","/2026/10/08/%E6%8A%80%E6%9C%AF_dsh%E6%A1%8C%E9%9D%A2%E7%89%88EXDEV%E5%B4%A9%E6%BA%83%E5%A4%8D%E7%9B%98/","/2026/09/19/%E6%8A%80%E6%9C%AF_%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD%E7%9F%A5%E4%B9%8E%E6%96%87%E7%AB%A0%E5%88%B0Hexo%E5%8D%9A%E5%AE%A2/","/2025/02/28/%E6%98%A5%E6%8B%9B_webServer_learning/","/2025/02/28/%E6%98%A5%E6%8B%9B_%E5%86%85%E5%AD%98%E6%B1%A0/","/2026/09/30/%E7%BD%91%E5%AE%89_%E5%B0%8F%E9%B9%85%E9%80%9AH5%E5%B9%B3%E5%8F%B0%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2%E8%A7%82%E5%AF%9F/","/2026/07/27/%E8%BD%AC%E8%BD%BD_%E4%BA%86%E4%B8%8D%E8%B5%B7%E7%9A%84%E7%9B%96%E8%8C%A8%E6%AF%94%E5%88%B0%E5%BA%95%E5%A5%BD%E5%9C%A8%E5%93%AA%E9%87%8C/","/2026/09/08/%E9%98%85%E8%AF%BB_%E5%BE%AE%E7%AC%91%E7%94%B7/","/2026/09/19/%E9%98%85%E8%AF%BB_%E5%A4%A7%E9%BE%84%E7%A8%8B%E5%BA%8F%E5%91%98%E8%A2%AB%E8%A3%81%E5%90%8E%E7%9A%84%E9%93%81%E4%BA%BA%E4%B8%89%E9%A1%B9%E5%85%A8%E7%BB%8F%E5%8E%86/","/2026/09/08/%E9%98%85%E8%AF%BB_%E6%97%A0%E5%B0%BD%E4%B9%8B%E5%B1%8B_NoEnd_House/","/2026/09/29/%E9%98%85%E8%AF%BB_%E7%BA%AA%E5%BF%B5%E4%B8%80%E4%BD%8D%E9%82%BB%E5%B1%85%E5%A4%AA%E5%A4%AA/","/2026/10/05/%E9%A1%B9%E7%9B%AE_MyLanFiles%E5%85%AD%E5%A4%A9%E5%BC%80%E5%8F%91%E5%AE%9E%E5%BD%95/","/2024/05/07/%E9%BB%98%E8%AE%A4%E7%9F%A5%E8%AF%86%E5%BA%93_2024-05-07-%E7%B1%BB%E7%9A%84%E4%BC%98%E5%8C%96%E5%AD%A6%E4%B9%A0/","/2025/02/28/%E9%BB%98%E8%AE%A4%E7%9F%A5%E8%AF%86%E5%BA%93_How%20to%20learn%20_hello%20agent_/","/2025/02/28/%E9%BB%98%E8%AE%A4%E7%9F%A5%E8%AF%86%E5%BA%93_%E7%8E%A9%E8%BD%AC%E8%AF%AD%E9%9B%80%E6%96%87%E6%A1%A3%F0%9F%92%A1/","/2026/09/08/%E9%98%85%E8%AF%BB_%E6%A3%AE%E6%9E%97%E9%87%8C%E7%9A%84%E6%A5%BC%E6%A2%AF_%E6%90%9C%E6%95%91%E5%AE%98%E7%B3%BB%E5%88%97/"]'><i data-lucide="shuffle" class="avatar-pop-ico"></i><span>随便看看</span></button>
+            <button class="avatar-pop-link" onclick="randomPost(this)" title="随机读一篇" data-pool='["/2026/10/08/2026-10-08-AI%E5%BC%80%E7%AE%B1%E6%95%99%E5%AE%A4/","/2026/07/27/Leetcode_K%E4%B8%AA%E4%B8%80%E7%BB%84%E7%BF%BB%E8%BD%AC%E9%93%BE%E8%A1%A8/","/2025/02/28/Leetcode_%E4%B8%80%E5%91%A8%E5%88%B7%E9%A2%98/","/2025/02/28/Leetcode_%E4%B8%89%E6%95%B0%E4%B9%8B%E5%92%8C/","/2025/02/28/Leetcode_%E4%B8%A4%E6%95%B0%E4%B9%8B%E5%92%8C/","/2025/02/28/Leetcode_%E4%B8%A4%E6%95%B0%E7%9B%B8%E5%8A%A0/","/2026/08/09/Leetcode_%E5%88%A0%E9%99%A4%E6%8E%92%E5%BA%8F%E6%95%B0%E7%BB%84%E4%B8%AD%E7%9A%84%E9%87%8D%E5%A4%8D%E9%A1%B9/","/2025/02/28/Leetcode_%E5%88%A4%E6%96%AD%E6%95%B4%E6%95%B0%E5%9B%9E%E6%96%87/","/2025/02/28/Leetcode_%E5%9B%9B%E6%95%B0%E4%B9%8B%E5%92%8C/","/2025/02/28/Leetcode_%E5%90%88%E5%B9%B6%E4%B8%A4%E4%B8%AA%E6%9C%89%E5%BA%8F%E9%93%BE%E8%A1%A8/","/2025/02/28/Leetcode_%E5%AF%BB%E6%89%BE%E4%B8%A4%E4%B8%AA%E6%AD%A3%E5%BA%8F%E6%95%B0%E7%BB%84%E7%9A%84%E4%B8%AD%E4%BD%8D%E6%95%B0/","/2025/02/28/Leetcode_%E6%8B%AC%E5%8F%B7%E7%94%9F%E6%88%90/","/2025/02/28/Leetcode_%E6%97%A0%E9%87%8D%E5%A4%8D%E5%AD%97%E7%AC%A6%E7%9A%84%E6%9C%80%E9%95%BF%E5%AD%90%E4%B8%B2/","/2025/02/28/Leetcode_%E6%9C%80%E9%95%BF%E5%85%AC%E5%85%B1%E5%89%8D%E7%BC%80/","/2025/02/28/Leetcode_%E6%9C%80%E9%95%BF%E5%9B%9E%E6%96%87%E5%AD%90%E4%B8%B2/","/2025/02/28/Leetcode_%E6%9C%89%E6%95%88%E7%9A%84%E6%8B%AC%E5%8F%B7/","/2025/02/28/Leetcode_%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F%E5%8C%B9%E9%85%8D/","/2025/02/28/Leetcode_%E7%9B%9B%E6%9C%80%E5%A4%9A%E6%B0%B4%E7%9A%84%E5%AE%B9%E5%99%A8/","/2024/09/16/OLD_1.%20%E6%95%B0%E6%8D%AE%E5%BA%93/","/2024/05/07/OLD_2024-05-07-%E7%B1%BB%E7%9A%84%E4%BC%98%E5%8C%96%E5%AD%A6%E4%B9%A0/","/2025/01/09/OLD_Assembly%20Crash%20Course%20record/","/2024/11/10/OLD_Compute%20101%20record/","/2024/11/19/OLD_PCB/","/2024/04/23/OLD_STL%E7%AE%97%E6%B3%95%E6%B6%89%E7%8C%8E/","/2024/04/25/OLD_XYCTF%20WP/","/2024/04/17/OLD_bashshell%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4/","/2025/02/28/OLD_building_web_server_record/","/2025/01/17/OLD_embryogdb%20record/","/2024/07/23/OLD_%E4%B8%8E%E5%AD%A6%E4%B9%A0%E7%9B%B8%E5%85%B3%E7%9A%84%E6%8A%80%E5%B7%A7/","/2024/05/01/OLD_%E5%9B%9E%E6%96%87%E5%88%A4%E6%96%AD/","/2024/06/30/OLD_%E5%AD%A6%E4%B9%A0%E7%AE%97%E6%B3%95%E7%9A%84%E5%AE%9E%E7%8E%B0/","/2024/05/07/OLD_2024-5-7-%E6%8A%BD%E8%B1%A1%E5%85%A5%E9%97%A8/","/2025/01/25/OLD_%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%9E%84%E7%AD%91/","/2024/07/15/OLD_%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%9A%84%E5%AD%A6%E4%B9%A0/","/2024/07/17/OLD_%E8%AF%AF%E5%B7%AE%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD%E6%B3%95/","/2025/01/13/OLD_%E8%BD%AC%E8%BD%BD%E7%9A%84pwntools%E5%9F%BA%E6%9C%AC%E7%94%A8%E6%B3%95/","/2024/09/28/OLD_%E9%80%92%E5%BD%92%E5%B0%8F%E8%B0%88/","/2025/01/05/OLD_%E9%85%8D%E7%BD%AEwsl%E5%9B%BE%E5%BD%A2%E7%95%8C%E9%9D%A2/","/2025/02/28/PwnCollege_sniffing%20input/","/2026/07/25/%E4%B8%A4%E4%B8%A4%E4%BA%A4%E6%8D%A2%E9%93%BE%E8%A1%A8%E4%B8%AD%E7%9A%84%E8%8A%82%E7%82%B9/","/2025/02/28/PwnCollege_level1/","/2026/10/03/%E6%8A%80%E6%9C%AF_ClaudeCode%E5%B7%A5%E5%85%B7%E5%A4%B1%E8%B8%AA%E6%A1%88/","/2025/02/28/PwnCollege_building_a_web_server/","/2026/09/10/%E6%8A%80%E6%9C%AF_DSH%E8%B7%A8%E8%AE%BE%E5%A4%87%E6%B5%8F%E8%A7%88%E5%99%A8%E4%B8%B2%E8%81%94/","/2026/09/12/%E6%8A%80%E6%9C%AF_dsh%E6%A0%B8%E5%BF%83%E5%8D%87%E7%BA%A7%E4%BA%8B%E6%95%85%E5%A4%8D%E7%9B%98/","/2026/10/08/%E6%8A%80%E6%9C%AF_dsh%E6%A1%8C%E9%9D%A2%E7%89%88EXDEV%E5%B4%A9%E6%BA%83%E5%A4%8D%E7%9B%98/","/2026/09/19/%E6%8A%80%E6%9C%AF_%E5%A6%82%E4%BD%95%E8%BD%AC%E8%BD%BD%E7%9F%A5%E4%B9%8E%E6%96%87%E7%AB%A0%E5%88%B0Hexo%E5%8D%9A%E5%AE%A2/","/2025/02/28/%E6%98%A5%E6%8B%9B_webServer_learning/","/2026/09/30/%E7%BD%91%E5%AE%89_%E5%B0%8F%E9%B9%85%E9%80%9AH5%E5%B9%B3%E5%8F%B0%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2%E8%A7%82%E5%AF%9F/","/2026/07/27/%E8%BD%AC%E8%BD%BD_%E4%BA%86%E4%B8%8D%E8%B5%B7%E7%9A%84%E7%9B%96%E8%8C%A8%E6%AF%94%E5%88%B0%E5%BA%95%E5%A5%BD%E5%9C%A8%E5%93%AA%E9%87%8C/","/2025/02/28/%E6%98%A5%E6%8B%9B_%E5%86%85%E5%AD%98%E6%B1%A0/","/2026/09/08/%E9%98%85%E8%AF%BB_%E5%BE%AE%E7%AC%91%E7%94%B7/","/2026/09/08/%E9%98%85%E8%AF%BB_%E6%97%A0%E5%B0%BD%E4%B9%8B%E5%B1%8B_NoEnd_House/","/2026/09/29/%E9%98%85%E8%AF%BB_%E7%BA%AA%E5%BF%B5%E4%B8%80%E4%BD%8D%E9%82%BB%E5%B1%85%E5%A4%AA%E5%A4%AA/","/2026/10/05/%E9%A1%B9%E7%9B%AE_MyLanFiles%E5%85%AD%E5%A4%A9%E5%BC%80%E5%8F%91%E5%AE%9E%E5%BD%95/","/2024/05/07/%E9%BB%98%E8%AE%A4%E7%9F%A5%E8%AF%86%E5%BA%93_2024-05-07-%E7%B1%BB%E7%9A%84%E4%BC%98%E5%8C%96%E5%AD%A6%E4%B9%A0/","/2025/02/28/%E9%BB%98%E8%AE%A4%E7%9F%A5%E8%AF%86%E5%BA%93_How%20to%20learn%20_hello%20agent_/","/2025/02/28/%E9%BB%98%E8%AE%A4%E7%9F%A5%E8%AF%86%E5%BA%93_%E7%8E%A9%E8%BD%AC%E8%AF%AD%E9%9B%80%E6%96%87%E6%A1%A3%F0%9F%92%A1/","/2026/09/08/%E9%98%85%E8%AF%BB_%E6%A3%AE%E6%9E%97%E9%87%8C%E7%9A%84%E6%A5%BC%E6%A2%AF_%E6%90%9C%E6%95%91%E5%AE%98%E7%B3%BB%E5%88%97/","/2026/09/19/%E9%98%85%E8%AF%BB_%E5%A4%A7%E9%BE%84%E7%A8%8B%E5%BA%8F%E5%91%98%E8%A2%AB%E8%A3%81%E5%90%8E%E7%9A%84%E9%93%81%E4%BA%BA%E4%B8%89%E9%A1%B9%E5%85%A8%E7%BB%8F%E5%8E%86/"]'><i data-lucide="shuffle" class="avatar-pop-ico"></i><span>随便看看</span></button>
             
             
             
@@ -361,8 +347,43 @@
         </div>
       </div>
       
-      <a href="/" id="nav-site-title" class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 hover:text-accent-500 dark:hover:text-accent-400 transition-colors truncate">杜鹃声</a>
-      <span class="nav-date hidden xl:inline" aria-hidden="true"><span id="nav-date"></span></span>
+      <a href="/" id="nav-site-title" class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 hover:text-accent-500 dark:hover:text-accent-400 transition-colors truncate">AAAFORGE</a>
+      <button type="button" class="echo-switch" aria-label="切换晓梦和暮声配色" aria-pressed="false" title="切换晓梦和暮声配色">
+        <svg viewBox="0 0 60 26" aria-hidden="true">
+          
+            <path d="M2 11.5v3" style="--i:0"/>
+          
+            <path d="M6 10.5v5" style="--i:1"/>
+          
+            <path d="M10 8.5v9" style="--i:2"/>
+          
+            <path d="M14 10v6" style="--i:3"/>
+          
+            <path d="M18 5.5v15" style="--i:4"/>
+          
+            <path d="M22 1.5v23" style="--i:5"/>
+          
+            <path d="M26 7v12" style="--i:6"/>
+          
+            <path d="M30 9.5v7" style="--i:7"/>
+          
+            <path d="M34 10.5v5" style="--i:8"/>
+          
+            <path d="M38 7.5v11" style="--i:9"/>
+          
+            <path d="M42 4v18" style="--i:10"/>
+          
+            <path d="M46 8.5v9" style="--i:11"/>
+          
+            <path d="M50 10v6" style="--i:12"/>
+          
+            <path d="M54 11.5v3" style="--i:13"/>
+          
+            <path d="M58 10.5v5" style="--i:14"/>
+          
+        </svg>
+        <span>晓梦</span>
+      </button>
     </div>
 
     <div class="hidden md:flex items-center gap-0.5">
@@ -439,16 +460,16 @@
 
 
 
-<article class="max-w-6xl mx-auto pt-8 px-4 sm:px-6 lg:px-8">
+<article class="reading-page mx-auto">
 
   <header class="text-center mb-10">
     <h1 class="text-3xl sm:text-4xl font-bold mb-4" data-aos="fade-down">合并两个有序链表</h1>
-    <div class="flex justify-center items-center flex-wrap gap-4 text-sm text-zinc-400 dark:text-zinc-500" data-aos="fade-up" data-aos-delay="100">
+    <div class="flex justify-center items-center flex-wrap gap-4 text-sm" data-aos="fade-up" data-aos-delay="100">
       <span class="inline-flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5"></i> 2025-02-28</span>
       <span class="inline-flex items-center gap-1"><i data-lucide="folder" class="w-3.5 h-3.5"></i><a href="/categories/Leetcode/" class="text-accent-500 hover:text-accent-600">Leetcode</a></span>
       <span class="inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> 2 min</span><span class="inline-flex items-center gap-1"><i data-lucide="type" class="w-3.5 h-3.5"></i> 452 字</span>
       <span id="busuanzi_container_page_pv" class="inline-flex items-center gap-1" style="display:none"><i data-lucide="eye" class="w-3.5 h-3.5"></i> 阅读 <span id="busuanzi_value_page_pv"></span> 次</span>
-      <button onclick="copyPostLink()" class="inline-flex items-center gap-1 text-sm text-zinc-400 dark:text-zinc-500 hover:text-accent-500 dark:hover:text-accent-400 transition-colors bg-transparent border-0 cursor-pointer" aria-label="复制链接"><i data-lucide="link" class="w-3.5 h-3.5"></i> 复制链接</button>
+      <button onclick="copyPostLink()" class="inline-flex items-center gap-1 text-sm hover:text-accent-500 dark:hover:text-accent-400 transition-colors bg-transparent border-0 cursor-pointer" aria-label="复制链接"><i data-lucide="link" class="w-3.5 h-3.5"></i> 复制链接</button>
     </div>
     <img src="/2025/02/28/Leetcode_%E5%90%88%E5%B9%B6%E4%B8%A4%E4%B8%AA%E6%9C%89%E5%BA%8F%E9%93%BE%E8%A1%A8/image-0.png" alt="合并两个有序链表" class="w-full h-auto rounded-xl mt-6" data-aos="fade-up" data-aos-delay="200">
   </header>
@@ -507,8 +528,8 @@
           
           
           <div class="mt-8 p-4 rounded-lg bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-sm text-zinc-500 dark:text-zinc-400">
-            <p class="font-semibold text-zinc-700 dark:text-zinc-300 mb-1">copyright</p>
-            <p>copyright_text</p>
+            <p class="font-semibold text-zinc-700 dark:text-zinc-300 mb-1">版权声明</p>
+            <p>本文为原创文章，转载请注明出处。</p>
             <p class="mt-1">本文链接：<a target="_blank" rel="noopener" href="https://afogsheep-github-io.pages.dev2025/02/28/Leetcode_合并两个有序链表/" class="text-accent-500">https://afogsheep-github-io.pages.dev2025/02/28/Leetcode_合并两个有序链表/</a></p>
           </div>
           
@@ -517,8 +538,8 @@
 
     
     <nav class="grid grid-cols-2 gap-4 mt-12 pt-8 border-t border-zinc-200 dark:border-zinc-800" data-aos="fade-up">
-      <a id="post-prev" href="/2025/02/28/Leetcode_%E5%88%A4%E6%96%AD%E6%95%B4%E6%95%B0%E5%9B%9E%E6%96%87/" class="flex flex-col gap-1 p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-accent-300 dark:hover:border-accent-600 transition-all"><span class="text-xs uppercase tracking-wider text-zinc-400 dark:text-zinc-500"><i data-lucide="arrow-left" class="w-3 h-3 inline"></i> prev</span><span class="text-sm font-semibold">判断整数回文</span></a>
-      <a id="post-next" href="/2025/02/28/Leetcode_%E5%9B%9B%E6%95%B0%E4%B9%8B%E5%92%8C/" class="flex flex-col gap-1 p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-accent-300 dark:hover:border-accent-600 transition-all text-right"><span class="text-xs uppercase tracking-wider text-zinc-400 dark:text-zinc-500">next <i data-lucide="arrow-right" class="w-3 h-3 inline"></i></span><span class="text-sm font-semibold">## 题目要点</span></a>
+      <a id="post-prev" href="/2025/02/28/Leetcode_%E5%9B%9B%E6%95%B0%E4%B9%8B%E5%92%8C/" class="flex flex-col gap-1 p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-accent-300 dark:hover:border-accent-600 transition-all"><span class="text-xs uppercase tracking-wider text-zinc-400 dark:text-zinc-500"><i data-lucide="arrow-left" class="w-3 h-3 inline"></i> 上一篇</span><span class="text-sm font-semibold">## 题目要点</span></a>
+      <a id="post-next" href="/2025/02/28/Leetcode_%E5%AF%BB%E6%89%BE%E4%B8%A4%E4%B8%AA%E6%AD%A3%E5%BA%8F%E6%95%B0%E7%BB%84%E7%9A%84%E4%B8%AD%E4%BD%8D%E6%95%B0/" class="flex flex-col gap-1 p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-accent-300 dark:hover:border-accent-600 transition-all text-right"><span class="text-xs uppercase tracking-wider text-zinc-400 dark:text-zinc-500">下一篇 <i data-lucide="arrow-right" class="w-3 h-3 inline"></i></span><span class="text-sm font-semibold">寻找两个正序数组的中位数</span></a>
     </nav>
     
 
@@ -610,10 +631,10 @@
   <div class="search-panel" onclick="event.stopPropagation()">
     <div class="search-input-wrap">
       <i data-lucide="search" class="w-5 h-5 text-[var(--c-text3)]"></i>
-      <input type="text" id="search-input" placeholder="search_placeholder" autocomplete="off" oninput="performSearch(this.value)">
+      <input type="text" id="search-input" placeholder="输入关键词搜索..." autocomplete="off" oninput="performSearch(this.value)">
       <span class="text-xs text-[var(--c-text3)] px-1.5 py-0.5 rounded border border-[var(--c-border)] bg-[var(--c-bg2)]">ESC</span>
     </div>
-    <div id="search-results" class="search-results"><div class="text-center py-8 text-[var(--c-text3)]">search_empty</div></div>
+    <div id="search-results" class="search-results"><div class="text-center py-8 text-[var(--c-text3)]">没有找到相关文章</div></div>
   </div>
 </div>
 <script data-no-instant>
@@ -622,7 +643,7 @@
   var __SD = null;
   function performSearch(q) {
     var r = document.getElementById('search-results');
-    if (!q || q.trim().length < 1) { r.innerHTML = '<div class="text-center py-8 text-[var(--c-text3)]">search_empty</div>'; return; }
+    if (!q || q.trim().length < 1) { r.innerHTML = '<div class="text-center py-8 text-[var(--c-text3)]">没有找到相关文章</div>'; return; }
     if (!__SD) {
       r.innerHTML = '<div class="text-center py-8 text-[var(--c-text3)]">加载索引…</div>';
       fetch('/search.json')
@@ -653,10 +674,6 @@
   <script data-no-instant>lucide.createIcons();</script>
 
   
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
-  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js" data-no-instant></script>
-  <script data-no-instant>AOS.init({ duration: 600, once: true, offset: 80 });</script>
-  
 
   
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/styles/dracula.min.css">
@@ -665,11 +682,8 @@
   
 
   
-  <script src="https://cdn.jsdelivr.net/npm/instantclick@3.1.1/instantclick.min.js" data-no-instant></script>
-  <script data-no-instant>InstantClick.init('mousedown');InstantClick.on('change',function(){lucide.createIcons();if(typeof AOS!=='undefined')AOS.refresh();if(typeof hljs!=='undefined')hljs.highlightAll();if(window.__faWidgets)window.__faWidgets();if(window.__faTheme)window.__faTheme();if(window.__faAvatar)window.__faAvatar();if(window.__faDust)window.__faDust()});</script>
-  
 
-  <script src="/js/main.js" data-no-instant></script>
+  <script src="/js/main.js?v=journal3" data-no-instant></script>
 
   <!-- Font Switcher (desktop navbar icon + mobile drawer pill share it) -->
   <script data-no-instant>
@@ -708,8 +722,6 @@
     })();
   </script>
 
-  
-  <script src="/js/background.js" data-no-instant></script>
   
 </body>
 </html>

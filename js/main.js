@@ -369,8 +369,6 @@
         if (name === 'whale') root.removeAttribute('data-style');
         else root.setAttribute('data-style', name);
         try { localStorage.setItem('fa-style', name); } catch (e) {}
-        // signature look per brand: 素瓷 → OpenAI's charcoal dark · 鲸蓝 → DeepSeek's cool light
-        applyMode(name === 'porcelain');
         paint();
       }
       function toggleMode() {
@@ -522,5 +520,59 @@
 
     window.__faWidgets();
 
+  });
+})();
+
+// Keep the reader's layout choice across index pages.
+(function () {
+  const journal = document.querySelector('.journal');
+  if (!journal) return;
+  const buttons = journal.querySelectorAll('[data-view]');
+  function render(view) {
+    journal.dataset.layout = view;
+    buttons.forEach(button => button.setAttribute('aria-pressed', button.dataset.view === view));
+  }
+  try { if (localStorage.getItem('journal-layout') === 'grid') render('grid'); } catch {}
+  buttons.forEach(button => button.addEventListener('click', () => {
+    render(button.dataset.view);
+    try { localStorage.setItem('journal-layout', button.dataset.view); } catch {}
+  }));
+})();
+
+// Highlight the year currently visible under the fixed navigation.
+(function () {
+  const shelves = document.querySelector('.shelves');
+  if (!shelves) return;
+  const years = [...shelves.querySelectorAll('section')];
+  const links = shelves.querySelectorAll('nav a');
+  function updateYear() {
+    let current = 0;
+    years.forEach((year, i) => {
+      if (year.getBoundingClientRect().top <= 110) current = i;
+    });
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  updateYear();
+  window.addEventListener('scroll', updateYear, {passive:true});
+})();
+
+// Change the illustration independently of the reading mode.
+(function () {
+  const button = document.querySelector('.echo-switch');
+  if (!button) return;
+  const root = document.documentElement;
+  function paint(dusk) {
+    root.dataset.palette = dusk ? 'dusk' : 'dawn';
+    button.setAttribute('aria-pressed', String(dusk));
+    button.querySelector('span').textContent = dusk ? '暮声' : '晓梦';
+    button.title = dusk ? '切换到晓梦配色' : '切换到暮声配色';
+  }
+  paint(root.dataset.palette === 'dusk');
+  button.addEventListener('click', () => {
+    paint(root.dataset.palette !== 'dusk');
+    try { localStorage.setItem('dujuan-palette', root.dataset.palette); } catch {}
   });
 })();
