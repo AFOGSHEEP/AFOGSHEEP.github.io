@@ -33,7 +33,7 @@
       var cfgEl = document.getElementById('ambient-cfg');
       if (cfgEl) cfg = JSON.parse(cfgEl.textContent);
     } catch (e) {}
-    cfg.flow = cfg.flow !== false;
+    cfg.flow = cfg.flow !== false && !reduced;
 
     /* ---------- palette ramps (lightness 0 → 1), per mode ----------
        鲸蓝 = blue family (misty blue paper / deep-sea night ink),
@@ -42,22 +42,22 @@
        warp weave hues into flowing washes, never large discrete pools. */
     var RAMPS = {
       'whale-light': [
-        [0.00, '#e4e3df'], [0.20, '#eeeee9'], [0.40, '#e9ecf1'],
-        [0.60, '#dfe6f1'], [0.76, '#d2dcee'], [0.90, '#c2d2ea'],
-        [1.00, '#f6f8fb']
+        [0.00, '#e0e5ff'], [0.20, '#f7f9ff'], [0.40, '#e8f2ff'],
+        [0.60, '#b8daf5'], [0.76, '#c6cafa'], [0.90, '#ffe1d7'],
+        [1.00, '#ffffff']
       ],
       'whale-dark': [
-        [0.00, '#0e0f13'], [0.24, '#121318'], [0.46, '#171921'],
-        [0.66, '#1e222f'], [0.82, '#252b40'], [0.93, '#2f3854'],
-        [1.00, '#3c4970']
+        [0.00, '#080f20'], [0.24, '#0c1528'], [0.46, '#142748'],
+        [0.66, '#244574'], [0.82, '#393e70'], [0.93, '#624866'],
+        [1.00, '#986263']
       ],
       'porcelain-light': [
-        [0.00, '#e6e5dc'], [0.28, '#f3f2ea'], [0.52, '#eceada'],
-        [0.74, '#e9e9d9'], [0.90, '#e7e6cf'], [1.00, '#faf7ec']
+        [0.00, '#fbf4de'], [0.28, '#fffdf4'], [0.52, '#e7efe2'],
+        [0.74, '#bbd9cc'], [0.90, '#e6d6b9'], [1.00, '#fffef8']
       ],
       'porcelain-dark': [
-        [0.00, '#121110'], [0.32, '#1a1918'], [0.58, '#242220'],
-        [0.82, '#312b23'], [0.94, '#3e372a'], [1.00, '#4c4230']
+        [0.00, '#101715'], [0.32, '#161f1c'], [0.58, '#20342f'],
+        [0.82, '#30534a'], [0.94, '#495543'], [1.00, '#75664b']
       ]
     };
 
@@ -124,7 +124,8 @@
       '  vec2 q = vec2(fbm(p + drift * 0.9 + vec2(0.0, t * 0.10)),',
       '                fbm(p + vec2(5.2, 1.3) + vec2(drift.y, drift.x) * 0.6 - vec2(t * 0.06, 0.0)));',
       '  float n = fbm(p + (1.75 + disp * 1.15) * q + drift * 1.6);', // warp boosts with scroll — the smoke churns',
-      '  n = smoothstep(0.14, 0.94, n);',
+      '  float veil = 1.0 - smoothstep(0.0, 0.105, abs(n + 0.22*q.y - 0.64));',
+      '  n = smoothstep(0.18, 0.87, n) + 0.20 * veil;',
       // staged lighting: soft key glow at the top-right corner,
       // counter fill lower-left, edge occlusion vignette (遮蔽光)
       '  float key = clamp(1.0 - length((uv - vec2(0.92, 0.88)) * asp * 0.85), 0.0, 1.0);',
@@ -265,12 +266,9 @@
     var isMobile = window.innerWidth < 768 || /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
 
     var TIERS = [
-      // tier 0 — low power (phone default / adaptive floor)
-      { scale: 0.28, fps: 30, octaves: 3 },
-      // tier 1 — balanced
-      { scale: 0.45, fps: 48, octaves: 3 },
-      // tier 2 — full (desktop default)
-      { scale: 0.75, fps: 0, octaves: 4 }   // fps 0 = uncapped (vsync)
+      { scale: 0.22, fps: 20, octaves: 3 },
+      { scale: 0.29, fps: 24, octaves: 3 },
+      { scale: 0.36, fps: 30, octaves: 4 }
     ];
     var tier = isMobile ? 0 : 2;
 
@@ -278,7 +276,7 @@
     function applyTier() {
       var t = TIERS[tier];
       if (gl) {
-        var s = t.scale * Math.min(window.devicePixelRatio || 1, 1.5);
+        var s = Math.min(t.scale, 800 / Math.max(innerWidth, innerHeight));
         glW = Math.max(2, Math.round(window.innerWidth * s));
         glH = Math.max(2, Math.round(window.innerHeight * s));
         glCanvas.width = glW;
@@ -325,12 +323,8 @@
       raf = requestAnimationFrame(frame);
       // asymmetric response: puffs build fast (吹散瞬间), fade out slowly (消隐)
       var rate = Math.abs(tScrollVel) > Math.abs(scrollVel) ? 8 : 1.3;
-      smokePhase += Math.abs(scrollVel) * dt * 0.9;
-      var scrolling = Math.abs(scrollVel) > 0.06;
-      // scroll-coupled motion must run at full rAF or it reads as stutter —
-      // the fps cap only applies at rest; scrolling earns the full frame rate
-      if (TIERS[tier].fps && !scrolling && ts - lastDraw < 1000 / TIERS[tier].fps) return;
-      var budget = 1000 / (TIERS[tier].fps || 60);
+      var budget = 1000 / TIERS[tier].fps;
+      if (lastDraw && ts - lastDraw < budget - 1) return;
       var gap = lastDraw ? ts - lastDraw : 16;
       lastDraw = ts;
 
@@ -343,7 +337,7 @@
         } else slowFrames = 0;
 
         if (tier < (isMobile ? 0 : 2) && ts - lastSwitch > 10000) {
-          if (gap < budget * 0.8) {
+          if (gap <= budget + 6) {
             if (++fastFrames >= 40) { tier++; applyTier(); lastSwitch = ts; fastFrames = 0; slowFrames = 0; }
           } else fastFrames = 0;
         }
@@ -351,6 +345,7 @@
 
       var dt = Math.min(0.05, gap / 1000);
       tNow += dt;
+      smokePhase += Math.abs(scrollVel) * dt * 0.9;
 
       scrollVel += (tScrollVel - scrollVel) * Math.min(1, dt * rate);
       tScrollVel *= Math.exp(-dt * 1.1);   // no scroll events → velocity decays slowly, the smoke re-gathers gently
@@ -362,7 +357,7 @@
     }
 
     function start() {
-      if (raf !== null || document.hidden) return;
+      if (!cfg.flow || !gl || raf !== null || document.hidden) return;
       lastDraw = 0;
       raf = requestAnimationFrame(frame);
     }
@@ -391,25 +386,25 @@
     }
     function onVisibility() { if (document.hidden) stop(); else start(); }
 
+    if (!initGL()) return;
+    try {
+      applyTier();
+      tNow = 12;
+      drawGL(tNow);
+      bgEl.classList.add('gl-on');
+    } catch (error) {
+      console.warn('Static background fallback', error);
+      return;
+    }
+    onScroll();
+    start();
+
     var styleObserver = new MutationObserver(function () { retintGL(); });
     styleObserver.observe(root, { attributes: true, attributeFilter: ['class', 'data-style'] });
 
     window.addEventListener('resize', onResize);
     window.addEventListener('scroll', onScroll, { passive: true });
     document.addEventListener('visibilitychange', onVisibility);
-
-    // boot
-    if (initGL()) {
-      bgEl.classList.add('gl-on');       // CSS blobs are the fallback only
-      applyTier();                       // picks tier by device + builds program + sizes canvas
-      drawGL(12.0);                      // paint immediately — never a black frame
-    }
-    onScroll();
-    if (!cfg.flow) {
-      drawGL(12.0);                      // frozen frame only when flow is disabled
-    } else {
-      start();                           // reduced-motion gets a gentle 12fps drift
-    }
 
     window.__faAmbientEngine = {
       info: function () {
@@ -421,7 +416,7 @@
         styleObserver.disconnect();
         window.removeEventListener('resize', onResize);
         window.removeEventListener('scroll', onScroll);
-            document.removeEventListener('visibilitychange', onVisibility);
+        document.removeEventListener('visibilitychange', onVisibility);
         if (gl) {
           try {
             gl.deleteTexture(palTexA);

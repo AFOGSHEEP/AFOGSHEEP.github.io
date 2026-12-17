@@ -281,19 +281,6 @@
       </tags>
   </entry>
   <entry>
-    <title>两数之和</title>
-    <url>/2025/02/28/Leetcode_%E4%B8%A4%E6%95%B0%E4%B9%8B%E5%92%8C/</url>
-    <content><![CDATA[<p>完成代码	</p>
-<figure class="highlight cpp"><table><tr><td class="code"><pre><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Solution</span> &#123;</span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">  <span class="function">vector&lt;<span class="type">int</span>&gt; <span class="title">twoSum</span><span class="params">(vector&lt;<span class="type">int</span>&gt; &amp;nums, <span class="type">int</span> target)</span> </span>&#123;</span><br><span class="line">    unordered_map&lt;<span class="type">int</span>, <span class="type">int</span>&gt; idx; <span class="comment">// value -&gt; index</span></span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; <span class="built_in">static_cast</span>&lt;<span class="type">int</span>&gt;(nums.<span class="built_in">size</span>()); ++i) &#123;</span><br><span class="line">      <span class="type">int</span> need = target - nums[i];</span><br><span class="line">      <span class="keyword">if</span> (idx.<span class="built_in">count</span>(need)) &#123;</span><br><span class="line">        <span class="keyword">return</span> &#123;idx[need], i&#125;;</span><br><span class="line">      &#125;</span><br><span class="line">      idx[nums[i]] = i;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> &#123;&#125;; <span class="comment">// 理论上不会走到这里</span></span><br><span class="line">  &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>]]></content>
-      <categories>
-        <category>Leetcode</category>
-      </categories>
-      <tags>
-        <tag>算法</tag>
-        <tag>Leetcode</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>三数之和</title>
     <url>/2025/02/28/Leetcode_%E4%B8%89%E6%95%B0%E4%B9%8B%E5%92%8C/</url>
     <content><![CDATA[<img src="/2025/02/28/Leetcode_%E4%B8%89%E6%95%B0%E4%B9%8B%E5%92%8C/image-0.png" class="">
@@ -304,6 +291,19 @@
 
 <p>固定左边界，两个指针在右半区间夹逼</p>
 <figure class="highlight cpp"><table><tr><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;vector&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;algorithm&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Solution</span>&#123;</span><br><span class="line">    <span class="keyword">public</span>:</span><br><span class="line">    vector&lt;vector&lt;<span class="type">int</span>&gt;&gt; <span class="built_in">threeSum</span>(vector&lt;<span class="type">int</span>&gt;&amp; nums)&#123;</span><br><span class="line">        vector&lt;vector&lt;<span class="type">int</span>&gt;&gt; ans;</span><br><span class="line">        <span class="built_in">sort</span>(nums.<span class="built_in">begin</span>(), nums.<span class="built_in">end</span>());</span><br><span class="line">        <span class="keyword">if</span>(nums.<span class="built_in">size</span>() &lt; <span class="number">3</span>) <span class="keyword">return</span> ans;</span><br><span class="line">        <span class="keyword">for</span>(<span class="type">int</span> i =<span class="number">0</span>; i &lt; nums.<span class="built_in">size</span>() - <span class="number">2</span>; i++)&#123;</span><br><span class="line">            </span><br><span class="line">            <span class="keyword">if</span>(i&gt;<span class="number">0</span>&amp;&amp;nums[i] == nums[i<span class="number">-1</span>]) <span class="keyword">continue</span>;<span class="comment">//去掉重复的i，由于i已经变动过，所以要和上一个进行比较</span></span><br><span class="line">            </span><br><span class="line">            <span class="type">int</span> left = i + <span class="number">1</span>;</span><br><span class="line">            <span class="type">int</span> right = nums.<span class="built_in">size</span>() <span class="number">-1</span> ;</span><br><span class="line">            <span class="keyword">while</span>( left &lt; right)&#123;</span><br><span class="line">                <span class="type">int</span> sum = nums[i] + nums[left] + nums[right];</span><br><span class="line">                <span class="keyword">if</span>(sum == <span class="number">0</span>)&#123;</span><br><span class="line">                    ans.<span class="built_in">push_back</span>(&#123;nums[i],nums[left],nums[right]&#125;);</span><br><span class="line">                    left++;</span><br><span class="line">                    right--;</span><br><span class="line">                    <span class="keyword">while</span>(left &lt; right &amp;&amp; nums[left] == nums[left<span class="number">-1</span>]) left++; <span class="comment">//新的left和right和之前的left和right相同，继续移动</span></span><br><span class="line">                    <span class="keyword">while</span>(left &lt; right &amp;&amp; nums[right] == nums[right <span class="number">+1</span> ]) right-- ;</span><br><span class="line">                &#125;</span><br><span class="line">                <span class="keyword">else</span> <span class="keyword">if</span>(sum &lt; <span class="number">0</span>)&#123;</span><br><span class="line">                    left++;</span><br><span class="line">                &#125;</span><br><span class="line">                <span class="keyword">else</span>&#123;</span><br><span class="line">                    right--;</span><br><span class="line">                &#125;</span><br><span class="line">            &#125;</span><br><span class="line">        </span><br><span class="line">        </span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">return</span> ans;</span><br><span class="line"></span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>]]></content>
+      <categories>
+        <category>Leetcode</category>
+      </categories>
+      <tags>
+        <tag>算法</tag>
+        <tag>Leetcode</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>两数之和</title>
+    <url>/2025/02/28/Leetcode_%E4%B8%A4%E6%95%B0%E4%B9%8B%E5%92%8C/</url>
+    <content><![CDATA[<p>完成代码	</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Solution</span> &#123;</span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">  <span class="function">vector&lt;<span class="type">int</span>&gt; <span class="title">twoSum</span><span class="params">(vector&lt;<span class="type">int</span>&gt; &amp;nums, <span class="type">int</span> target)</span> </span>&#123;</span><br><span class="line">    unordered_map&lt;<span class="type">int</span>, <span class="type">int</span>&gt; idx; <span class="comment">// value -&gt; index</span></span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; <span class="built_in">static_cast</span>&lt;<span class="type">int</span>&gt;(nums.<span class="built_in">size</span>()); ++i) &#123;</span><br><span class="line">      <span class="type">int</span> need = target - nums[i];</span><br><span class="line">      <span class="keyword">if</span> (idx.<span class="built_in">count</span>(need)) &#123;</span><br><span class="line">        <span class="keyword">return</span> &#123;idx[need], i&#125;;</span><br><span class="line">      &#125;</span><br><span class="line">      idx[nums[i]] = i;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> &#123;&#125;; <span class="comment">// 理论上不会走到这里</span></span><br><span class="line">  &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>]]></content>
       <categories>
         <category>Leetcode</category>
       </categories>
@@ -1774,71 +1774,6 @@
       </tags>
   </entry>
   <entry>
-    <title>鹏城杯三道</title>
-    <url>/2024/11/19/OLD_PCB/</url>
-    <content><![CDATA[<hr>
-<p>date: 2024-11-19 24:00:56<br>日常做不出题。。。要是功力有这师傅一半深就好了…orz…</p>
-<h1 id="Rafflesia"><a href="#Rafflesia" class="headerlink" title="Rafflesia"></a>Rafflesia</h1><p>去花指令后即可得到</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">en = &#x27;H@^jHwpsH)[jH&#123;M/\\tBBK_|-O&#123;W.iJZ7\\)|~zaB^H+Lwv&#123;SS|-j@\\_[Y&#x27;</span><br><span class="line">de = &#x27;&#x27;</span><br><span class="line">for i in range(len(en)):</span><br><span class="line">    de += chr(ord(en[i])^0x18)</span><br><span class="line">print(de)</span><br></pre></td></tr></table></figure>
-
-<p>PXFrPohkP1CrPcU7DlZZSGd5WcO6qRB&#x2F;D1dfbyZFP3ToncKKd5rXDGCA</p>
-<p>接着是tls改了表</p>
-<p>HElRNYGmBOMWnbDvUCgcpu1QdPqJIS+iTry39KXse4jLh&#x2F;x26Ff5Z7Vokt8wzAa0</p>
-<p>赛博厨子解密得到</p>
-<p>flag{8edae458-4tf3-2ph2-9f26-1f8719ec8f8d}</p>
-<h1 id="joyVBS"><a href="#joyVBS" class="headerlink" title="joyVBS"></a>joyVBS</h1><p>用vbsedit打开，运行即可得到源码，找到</p>
-<img src="/2024/11/19/OLD_PCB/image-0.png" class="">
-
-<img src="/2024/11/19/OLD_PCB/image-1.png" class="">
-
-<p>flag{VB3_1s_S0_e1sY_4_u_r1gh3?btw_1t_iS_a1s0_Us3Fu1_a3D_1nTe3eSt1ng!}</p>
-<h1 id="RE5"><a href="#RE5" class="headerlink" title="RE5"></a>RE5</h1><img src="/2024/11/19/OLD_PCB/image-2.png" class="">
-
-
-
-<p>主要加密函数</p>
-<img src="/2024/11/19/OLD_PCB/image-3.png" class="">
-
-<p>发现是魔改的tea。</p>
-<p>我们尝试进行解密，钥匙为1 2 3 4</p>
-<p>但是不对，猜测有tls，继续找</p>
-<img src="/2024/11/19/OLD_PCB/image-4.png" class="">
-
-<p>函数挺少的，我们直接在函数窗口一个一个找</p>
-<p>然后发现这个</p>
-<img src="/2024/11/19/OLD_PCB/image-5.png" class="">
-
-<p>我们发现他用0作为种子给到srand里面，用rand进行传值</p>
-<img src="/2024/11/19/OLD_PCB/image-6.png" class="">
-
-<p>第二次定位</p>
-<img src="/2024/11/19/OLD_PCB/image-7.png" class="">
-
-<p>我们动调发现了</p>
-<p>我们打印一下rand值：</p>
-<img src="/2024/11/19/OLD_PCB/image-8.png" class="">
-
-<img src="/2024/11/19/OLD_PCB/image-9.png" class="">
-
-<p>就是delta加上rand</p>
-<p>直接写个tea解密脚本就好</p>
-<p>这个其实还是不对，我们用初始值进行查看发现key被改为了2 2 3 3</p>
-<img src="/2024/11/19/OLD_PCB/image-10.png" class="">
-
-<p>是通过异常来控制的</p>
-<p>这下对了</p>
-<figure class="highlight c"><table><tr><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdint.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdlib.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">void</span> <span class="title function_">tea</span><span class="params">(<span class="type">uint32_t</span>* v)</span> &#123;</span><br><span class="line">    <span class="type">uint32_t</span> v6 = v[<span class="number">0</span>], v5 = v[<span class="number">1</span>], i;</span><br><span class="line">    <span class="type">uint32_t</span> v4 = <span class="number">0</span>;</span><br><span class="line"></span><br><span class="line">    <span class="type">uint32_t</span> rand1[<span class="number">64</span>] = &#123;&#125;;</span><br><span class="line">    <span class="type">uint32_t</span> a2[<span class="number">4</span>] = &#123;</span><br><span class="line">        <span class="number">2</span>,<span class="number">2</span>,<span class="number">3</span>,<span class="number">3</span></span><br><span class="line">    &#125;;</span><br><span class="line">    <span class="keyword">for</span> (i = <span class="number">0</span>; i &lt; <span class="number">32</span>; i++)</span><br><span class="line">    &#123;</span><br><span class="line">        rand1[i] = rand();</span><br><span class="line">        <span class="comment">//printf(&quot;0x%x,&quot;, randnum[i]);</span></span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">for</span> (i = <span class="number">0</span>; i &lt; <span class="number">32</span>; i++)</span><br><span class="line">    &#123;</span><br><span class="line">        v4 += randnum[i];</span><br><span class="line">        <span class="comment">//printf(&quot;0x%x,&quot;, v4);</span></span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">for</span> (i = <span class="number">0</span>; i &lt; <span class="number">32</span>; i++) &#123;</span><br><span class="line">        v5 -= (a2[<span class="number">3</span>] + (v6 &gt;&gt; <span class="number">5</span>)) ^ (v4 + v6) ^ (a2[<span class="number">2</span>] + <span class="number">16</span> * v6);</span><br><span class="line">        v6 -= (a2[<span class="number">1</span>] + (v5 &gt;&gt; <span class="number">5</span>)) ^ (v4 + v5) ^ (a2[<span class="number">0</span>] + <span class="number">16</span> * v5);</span><br><span class="line">        v4 -= randnum[<span class="number">32</span><span class="number">-1</span>-i];</span><br><span class="line"></span><br><span class="line">    &#125;</span><br><span class="line">    v[<span class="number">0</span>] = v6; v[<span class="number">1</span>] = v5;</span><br><span class="line">&#125;</span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="type">uint32_t</span> data[<span class="number">8</span>] = &#123; <span class="number">0x0EA2063F8</span>,<span class="number">0x8F66F252</span>,<span class="number">0x902A72EF</span>,<span class="number">0x411FDA74</span>,<span class="number">0x19590d4d</span>, <span class="number">0xcae74317</span>, <span class="number">0x63870f3f</span>, <span class="number">0xd753ae61</span> &#125;;</span><br><span class="line">    <span class="type">uint32_t</span> temp[<span class="number">2</span>] = &#123; <span class="number">0</span>,<span class="number">0</span> &#125;;</span><br><span class="line">    <span class="type">int</span> i = <span class="number">0</span>;</span><br><span class="line">    srand(<span class="number">0</span>);</span><br><span class="line">    <span class="keyword">for</span> (i = <span class="number">0</span>; i &lt; <span class="number">8</span>; i += <span class="number">2</span>)</span><br><span class="line">    &#123;</span><br><span class="line">        temp[<span class="number">0</span>] = data[i];</span><br><span class="line">        temp[<span class="number">1</span>] = data[i + <span class="number">1</span>];</span><br><span class="line">        tea(temp);</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;%c%c%c%c%c%c%c%c&quot;</span>, *((<span class="type">char</span>*)&amp;temp[<span class="number">0</span>] + <span class="number">0</span>), *((<span class="type">char</span>*)&amp;temp[<span class="number">0</span>] + <span class="number">1</span>), *((<span class="type">char</span>*)&amp;temp[<span class="number">0</span>] + <span class="number">2</span>), *((<span class="type">char</span>*)&amp;temp[<span class="number">0</span>] + <span class="number">3</span>), *((<span class="type">char</span>*)&amp;temp[<span class="number">1</span>] + <span class="number">0</span>), *((<span class="type">char</span>*)&amp;temp[<span class="number">1</span>] + <span class="number">1</span>), *((<span class="type">char</span>*)&amp;temp[<span class="number">1</span>] + <span class="number">2</span>), *((<span class="type">char</span>*)&amp;temp[<span class="number">1</span>] + <span class="number">3</span>));</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p>d555ce75ec293c8ed232d83dffb0ff82</p>
-]]></content>
-      <categories>
-        <category>学习笔记</category>
-      </categories>
-      <tags>
-        <tag>CTF</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>Assembly Crash Course record</title>
     <url>/2025/01/09/OLD_Assembly%20Crash%20Course%20record/</url>
     <content><![CDATA[<h2 id="set-register"><a href="#set-register" class="headerlink" title="set-register"></a>set-register</h2><p>题目要求：</p>
@@ -2898,6 +2833,71 @@
       </tags>
   </entry>
   <entry>
+    <title>鹏城杯三道</title>
+    <url>/2024/11/19/OLD_PCB/</url>
+    <content><![CDATA[<hr>
+<p>date: 2024-11-19 24:00:56<br>日常做不出题。。。要是功力有这师傅一半深就好了…orz…</p>
+<h1 id="Rafflesia"><a href="#Rafflesia" class="headerlink" title="Rafflesia"></a>Rafflesia</h1><p>去花指令后即可得到</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">en = &#x27;H@^jHwpsH)[jH&#123;M/\\tBBK_|-O&#123;W.iJZ7\\)|~zaB^H+Lwv&#123;SS|-j@\\_[Y&#x27;</span><br><span class="line">de = &#x27;&#x27;</span><br><span class="line">for i in range(len(en)):</span><br><span class="line">    de += chr(ord(en[i])^0x18)</span><br><span class="line">print(de)</span><br></pre></td></tr></table></figure>
+
+<p>PXFrPohkP1CrPcU7DlZZSGd5WcO6qRB&#x2F;D1dfbyZFP3ToncKKd5rXDGCA</p>
+<p>接着是tls改了表</p>
+<p>HElRNYGmBOMWnbDvUCgcpu1QdPqJIS+iTry39KXse4jLh&#x2F;x26Ff5Z7Vokt8wzAa0</p>
+<p>赛博厨子解密得到</p>
+<p>flag{8edae458-4tf3-2ph2-9f26-1f8719ec8f8d}</p>
+<h1 id="joyVBS"><a href="#joyVBS" class="headerlink" title="joyVBS"></a>joyVBS</h1><p>用vbsedit打开，运行即可得到源码，找到</p>
+<img src="/2024/11/19/OLD_PCB/image-0.png" class="">
+
+<img src="/2024/11/19/OLD_PCB/image-1.png" class="">
+
+<p>flag{VB3_1s_S0_e1sY_4_u_r1gh3?btw_1t_iS_a1s0_Us3Fu1_a3D_1nTe3eSt1ng!}</p>
+<h1 id="RE5"><a href="#RE5" class="headerlink" title="RE5"></a>RE5</h1><img src="/2024/11/19/OLD_PCB/image-2.png" class="">
+
+
+
+<p>主要加密函数</p>
+<img src="/2024/11/19/OLD_PCB/image-3.png" class="">
+
+<p>发现是魔改的tea。</p>
+<p>我们尝试进行解密，钥匙为1 2 3 4</p>
+<p>但是不对，猜测有tls，继续找</p>
+<img src="/2024/11/19/OLD_PCB/image-4.png" class="">
+
+<p>函数挺少的，我们直接在函数窗口一个一个找</p>
+<p>然后发现这个</p>
+<img src="/2024/11/19/OLD_PCB/image-5.png" class="">
+
+<p>我们发现他用0作为种子给到srand里面，用rand进行传值</p>
+<img src="/2024/11/19/OLD_PCB/image-6.png" class="">
+
+<p>第二次定位</p>
+<img src="/2024/11/19/OLD_PCB/image-7.png" class="">
+
+<p>我们动调发现了</p>
+<p>我们打印一下rand值：</p>
+<img src="/2024/11/19/OLD_PCB/image-8.png" class="">
+
+<img src="/2024/11/19/OLD_PCB/image-9.png" class="">
+
+<p>就是delta加上rand</p>
+<p>直接写个tea解密脚本就好</p>
+<p>这个其实还是不对，我们用初始值进行查看发现key被改为了2 2 3 3</p>
+<img src="/2024/11/19/OLD_PCB/image-10.png" class="">
+
+<p>是通过异常来控制的</p>
+<p>这下对了</p>
+<figure class="highlight c"><table><tr><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdint.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdlib.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">void</span> <span class="title function_">tea</span><span class="params">(<span class="type">uint32_t</span>* v)</span> &#123;</span><br><span class="line">    <span class="type">uint32_t</span> v6 = v[<span class="number">0</span>], v5 = v[<span class="number">1</span>], i;</span><br><span class="line">    <span class="type">uint32_t</span> v4 = <span class="number">0</span>;</span><br><span class="line"></span><br><span class="line">    <span class="type">uint32_t</span> rand1[<span class="number">64</span>] = &#123;&#125;;</span><br><span class="line">    <span class="type">uint32_t</span> a2[<span class="number">4</span>] = &#123;</span><br><span class="line">        <span class="number">2</span>,<span class="number">2</span>,<span class="number">3</span>,<span class="number">3</span></span><br><span class="line">    &#125;;</span><br><span class="line">    <span class="keyword">for</span> (i = <span class="number">0</span>; i &lt; <span class="number">32</span>; i++)</span><br><span class="line">    &#123;</span><br><span class="line">        rand1[i] = rand();</span><br><span class="line">        <span class="comment">//printf(&quot;0x%x,&quot;, randnum[i]);</span></span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">for</span> (i = <span class="number">0</span>; i &lt; <span class="number">32</span>; i++)</span><br><span class="line">    &#123;</span><br><span class="line">        v4 += randnum[i];</span><br><span class="line">        <span class="comment">//printf(&quot;0x%x,&quot;, v4);</span></span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">for</span> (i = <span class="number">0</span>; i &lt; <span class="number">32</span>; i++) &#123;</span><br><span class="line">        v5 -= (a2[<span class="number">3</span>] + (v6 &gt;&gt; <span class="number">5</span>)) ^ (v4 + v6) ^ (a2[<span class="number">2</span>] + <span class="number">16</span> * v6);</span><br><span class="line">        v6 -= (a2[<span class="number">1</span>] + (v5 &gt;&gt; <span class="number">5</span>)) ^ (v4 + v5) ^ (a2[<span class="number">0</span>] + <span class="number">16</span> * v5);</span><br><span class="line">        v4 -= randnum[<span class="number">32</span><span class="number">-1</span>-i];</span><br><span class="line"></span><br><span class="line">    &#125;</span><br><span class="line">    v[<span class="number">0</span>] = v6; v[<span class="number">1</span>] = v5;</span><br><span class="line">&#125;</span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="type">uint32_t</span> data[<span class="number">8</span>] = &#123; <span class="number">0x0EA2063F8</span>,<span class="number">0x8F66F252</span>,<span class="number">0x902A72EF</span>,<span class="number">0x411FDA74</span>,<span class="number">0x19590d4d</span>, <span class="number">0xcae74317</span>, <span class="number">0x63870f3f</span>, <span class="number">0xd753ae61</span> &#125;;</span><br><span class="line">    <span class="type">uint32_t</span> temp[<span class="number">2</span>] = &#123; <span class="number">0</span>,<span class="number">0</span> &#125;;</span><br><span class="line">    <span class="type">int</span> i = <span class="number">0</span>;</span><br><span class="line">    srand(<span class="number">0</span>);</span><br><span class="line">    <span class="keyword">for</span> (i = <span class="number">0</span>; i &lt; <span class="number">8</span>; i += <span class="number">2</span>)</span><br><span class="line">    &#123;</span><br><span class="line">        temp[<span class="number">0</span>] = data[i];</span><br><span class="line">        temp[<span class="number">1</span>] = data[i + <span class="number">1</span>];</span><br><span class="line">        tea(temp);</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;%c%c%c%c%c%c%c%c&quot;</span>, *((<span class="type">char</span>*)&amp;temp[<span class="number">0</span>] + <span class="number">0</span>), *((<span class="type">char</span>*)&amp;temp[<span class="number">0</span>] + <span class="number">1</span>), *((<span class="type">char</span>*)&amp;temp[<span class="number">0</span>] + <span class="number">2</span>), *((<span class="type">char</span>*)&amp;temp[<span class="number">0</span>] + <span class="number">3</span>), *((<span class="type">char</span>*)&amp;temp[<span class="number">1</span>] + <span class="number">0</span>), *((<span class="type">char</span>*)&amp;temp[<span class="number">1</span>] + <span class="number">1</span>), *((<span class="type">char</span>*)&amp;temp[<span class="number">1</span>] + <span class="number">2</span>), *((<span class="type">char</span>*)&amp;temp[<span class="number">1</span>] + <span class="number">3</span>));</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>d555ce75ec293c8ed232d83dffb0ff82</p>
+]]></content>
+      <categories>
+        <category>学习笔记</category>
+      </categories>
+      <tags>
+        <tag>CTF</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>STL算法涉猎</title>
     <url>/2024/04/23/OLD_STL%E7%AE%97%E6%B3%95%E6%B6%89%E7%8C%8E/</url>
     <content><![CDATA[<hr>
@@ -3746,6 +3746,42 @@ return (dataset[&#39;train_img&#39;], dataset[&#39;train_label&#39;]), (dataset[
       </tags>
   </entry>
   <entry>
+    <title>神经网络的学习</title>
+    <url>/2024/07/15/OLD_%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%9A%84%E5%AD%A6%E4%B9%A0/</url>
+    <content><![CDATA[<hr>
+<p>date: 2024-7-15 16:55:29  </p>
+<h2 id="从数据中学习"><a href="#从数据中学习" class="headerlink" title="从数据中学习"></a>从数据中学习</h2><p>神经网络的学习指的是从数据参数中自动获取最优权重参数的值。在实际的神经网络之中，权重的数量成千上万，随着层数的递进，这个数量还在继续增加。想要人工决定这些数值的大小是不可能的。我们需要让神经网络来根据数值自动决定参数值。通过引入损失函数能够有效的获取最有的权重参数。</p>
+<p>比如如何用算法实现数字“5”图像的识别？。人可以简单的识别出5，但也没法明确说出是基于何种规律——同时每个人书写5的方式还可能不同，想要找出规律是非常难的。预期从零开始想出识别5的算法，不如通过已有的数据来解决，一种方案是，先从图像中提取特征量，在用机器学习的技术学习特征量的模式（如计算机视觉领域的SIFT.SURF,HOG等）。在机器学习的方法中，由机械搜集到的数据中找出规律性能更高效的解决问题。但将图像转换为特征量的算法仍然是人设计的，对于不同的问题，需要设计不同的特征量，才能有效解决。而神经网络（深度学习）则会直接学习图像本身，深度学习中连特征量都是由机器来学习的。</p>
+<p>神经网络的优点在于对于所有的问题都可以用同一个流程来解决，不管是识别数字5还是识别红绿灯，都可以通过不断学习提供的数据来尝试得到研究问题的模式。</p>
+<p>在深度学习中，一般是把数据分为训练数据和测试数据，先用训练数据寻找最优参数，再用测试数据来得到模型的实际能力，这能正确的评估模型的泛化能力。</p>
+<h2 id="损失函数"><a href="#损失函数" class="headerlink" title="损失函数"></a>损失函数</h2><p>神经网络的学习通过某个指标来寻找最优权重参数，而这个指标通常是<strong>损失函数</strong>，理论上这个函数可以使用任意的，但通常采用均方误差和交叉熵误差。</p>
+<h3 id="均方误差"><a href="#均方误差" class="headerlink" title="均方误差"></a>均方误差</h3><p>均方误差如下式所示：</p>
+<p>$ E &#x3D; \frac{1}{2} \sum_{k}(y_k ,-, t_k) ^2 $</p>
+<p>y<sub>k</sub>表示神经网络的输出，t<sub>k</sub>表示监督数据，k为数据的维数。这会求出神经网络的输出和监督数据之差的平方和再相加，用python实现如下</p>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">mean_squared_error</span>(<span class="params">y,t</span>):</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0.5</span>* np.<span class="built_in">sum</span>((y-t) ** <span class="number">2</span>)</span><br></pre></td></tr></table></figure>
+
+<h3 id="交叉熵误差"><a href="#交叉熵误差" class="headerlink" title="交叉熵误差"></a>交叉熵误差</h3><p>交叉熵误差如下所示：</p>
+<p>$ E  &#x3D; -\sum_{k} t_k,, log ,,y_k $</p>
+<p>其中y<sub>k</sub>表示神经网络的输出，t<sub>k</sub>表示监督数据，k为数据的维数，log为以e为底数的自然对数。并且可以看出，交叉熵误差的值，是由正确解标签所对应的输出结果所决定的。</p>
+<p>python实现如下：</p>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">cross_entropy_error</span>(<span class="params">y,t</span>):</span><br><span class="line">    delta = 1e -<span class="number">7</span></span><br><span class="line">    <span class="keyword">return</span> -np.<span class="built_in">sum</span>(t * np.log(y + delta ))</span><br></pre></td></tr></table></figure>
+
+<p>这里的y和t是NumPy数组。函数内部在计算np.log时，加上了一个极小量，这可以避免当np.log(0)时导致的计算错误。</p>
+<h2 id="mini-batch学习"><a href="#mini-batch学习" class="headerlink" title="mini-batch学习"></a>mini-batch学习</h2><p>机器学习使用数据进行学习。使用数据进行学习的本质是通过训练数据来计算损失函数的值，通过选择参数来使这个值不断减小来获得最优参数。所以计算损失函数时必须计算所有的训练数据作为对象。</p>
+<p>但仅以MNIST数据集为例，内涵60000多个训练数据，假如以所有的数据作为训练对象，那花费的时间将是巨大的，况且有些训练数据的数量上百万甚至千万，将他们全部放入损失函数内进行计算是不现实的，因此，我们应当从全部数据中选出一部分作为训练数据，作为全体数据的近似。神经网络通常也是从所有数据中选出一批数据，分别对每个mini-batch进行学习。 </p>
+<h2 id="为何要设定损失函数"><a href="#为何要设定损失函数" class="headerlink" title="为何要设定损失函数"></a>为何要设定损失函数</h2><p>可能有人要问：“为什么要导入损失函数呢？”以数字识别任务为例，我们想获得的是能提高识别精度的参数，特意再导入一个损失函数不是有些重复劳动吗？也就是说，既然我们的目标是获得使识别精度尽可能高的神经网络，那不是应该把识别精度作为指标吗？<br>对于这一疑问，我们可以根据“导数”在神经网络学习中的作用来回答。下一节中会详细说到，在神经网络的学习中，寻找最优参数(权重和偏置）时，要寻找使损失函数的值尽可能小的参数。为了找到使损失函数的值尽可能小的地方，需要计算参数的导数（确切地讲是梯度)，然后以这个导数为指引，逐步更新参数的值。<br>假设有一个神经网络，现在我们来关注这个神经网络中的某一个权重参数。此时，对该权重参数的损失函数求导，表示的是“如果稍微改变这个权重参数的值，损失函数的值会如何变化”。如果导数的值为负，通过使该权重参数向正方向改变，可以减小损失函数的值；反过来，如果导数的值为正,则通过使该权重参数向负方向改变，可以减小损失函数的值。不过，当导数的值为0时，无论权重参数向哪个方向变化，损失函数的值都不会改变，此时该权重参数的更新会停在此处。<br>之所以不能用识别精度作为指标，是因为这样一来绝大多数地方的导数<br>都会变为0，导致参数无法更新。话说得有点多了，我们来总结一下上面的内容。</p>
+<pre><code>**在进行神经网络的学习时，不能将识别精度作为指标。因为如果以识别精度为指标，则参数的导数在绝大多数地方都会变为0。**
+</code></pre>
+<p>为什么用识别精度作为指标时，参数的导数在绝大多数地方都会变成0呢？为了回答这个问题，我们来思考另一个具体例子。假设某个神经网络正确识别出了100笔训练数据中的32笔，此时识别精度为32%。如果以识别精度为指标，即使稍微改变权重参数的值，识别精度也仍将保持在32%，不会出现变化。也就是说，仅仅微调参数，是无法改善识别精度的。即便识别精度有所改善，它的值也不会像32.0123….%这样连续变化，而是变为33%、34%这样的不连续的、离散的值。而如果把损失函数作为指标，则当前损失函数的值可以表示为0.92543…··这样的值。并且，如果稍微改变一下参数的值，对应的损失函数也会像0.93432···这样发生连续性的变化。<br>识别精度对微小的参数变化基本上没有什么反应，即便有反应，它的值也是不连续地、突然地变化。作为激活函数的阶跃函数也有同样的情况。出于相同的原因，如果使用阶跃函数作为激活函数，神经网络的学习将无法进行。阶跃函数的导数在绝大多数地方（除了0以外的地方）均为0。也就是说，如果使用了阶跃函数，那么即便将损失函数作为指标，参数的微小变化也会被阶跃函数抹杀，导致损失函数的值不会产生任何变化。<br>阶跃函数就像“竹筒敲石”一样，只在某个瞬间产生变化。而sigmoid函数，不仅函数的输出（竖轴的值）是连续变化的，曲线的斜率（导数）也是连续变化的。也就是说，sigmoid函数的导数在任何地方都不为0。这对神经网络的学习非常重要。得益于这个斜率不会为0的性质，神经网络的学习得以正确进行。</p>
+]]></content>
+      <categories>
+        <category>学习笔记</category>
+      </categories>
+      <tags>
+        <tag>深度学习</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>&#39;Building a Web Server study&#39;</title>
     <url>/2025/01/25/OLD_%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%9E%84%E7%AD%91/</url>
     <content><![CDATA[<hr>
@@ -3862,42 +3898,6 @@ return (dataset[&#39;train_img&#39;], dataset[&#39;train_label&#39;]), (dataset[
       </categories>
       <tags>
         <tag>学习笔记</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>神经网络的学习</title>
-    <url>/2024/07/15/OLD_%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%9A%84%E5%AD%A6%E4%B9%A0/</url>
-    <content><![CDATA[<hr>
-<p>date: 2024-7-15 16:55:29  </p>
-<h2 id="从数据中学习"><a href="#从数据中学习" class="headerlink" title="从数据中学习"></a>从数据中学习</h2><p>神经网络的学习指的是从数据参数中自动获取最优权重参数的值。在实际的神经网络之中，权重的数量成千上万，随着层数的递进，这个数量还在继续增加。想要人工决定这些数值的大小是不可能的。我们需要让神经网络来根据数值自动决定参数值。通过引入损失函数能够有效的获取最有的权重参数。</p>
-<p>比如如何用算法实现数字“5”图像的识别？。人可以简单的识别出5，但也没法明确说出是基于何种规律——同时每个人书写5的方式还可能不同，想要找出规律是非常难的。预期从零开始想出识别5的算法，不如通过已有的数据来解决，一种方案是，先从图像中提取特征量，在用机器学习的技术学习特征量的模式（如计算机视觉领域的SIFT.SURF,HOG等）。在机器学习的方法中，由机械搜集到的数据中找出规律性能更高效的解决问题。但将图像转换为特征量的算法仍然是人设计的，对于不同的问题，需要设计不同的特征量，才能有效解决。而神经网络（深度学习）则会直接学习图像本身，深度学习中连特征量都是由机器来学习的。</p>
-<p>神经网络的优点在于对于所有的问题都可以用同一个流程来解决，不管是识别数字5还是识别红绿灯，都可以通过不断学习提供的数据来尝试得到研究问题的模式。</p>
-<p>在深度学习中，一般是把数据分为训练数据和测试数据，先用训练数据寻找最优参数，再用测试数据来得到模型的实际能力，这能正确的评估模型的泛化能力。</p>
-<h2 id="损失函数"><a href="#损失函数" class="headerlink" title="损失函数"></a>损失函数</h2><p>神经网络的学习通过某个指标来寻找最优权重参数，而这个指标通常是<strong>损失函数</strong>，理论上这个函数可以使用任意的，但通常采用均方误差和交叉熵误差。</p>
-<h3 id="均方误差"><a href="#均方误差" class="headerlink" title="均方误差"></a>均方误差</h3><p>均方误差如下式所示：</p>
-<p>$ E &#x3D; \frac{1}{2} \sum_{k}(y_k ,-, t_k) ^2 $</p>
-<p>y<sub>k</sub>表示神经网络的输出，t<sub>k</sub>表示监督数据，k为数据的维数。这会求出神经网络的输出和监督数据之差的平方和再相加，用python实现如下</p>
-<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">mean_squared_error</span>(<span class="params">y,t</span>):</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0.5</span>* np.<span class="built_in">sum</span>((y-t) ** <span class="number">2</span>)</span><br></pre></td></tr></table></figure>
-
-<h3 id="交叉熵误差"><a href="#交叉熵误差" class="headerlink" title="交叉熵误差"></a>交叉熵误差</h3><p>交叉熵误差如下所示：</p>
-<p>$ E  &#x3D; -\sum_{k} t_k,, log ,,y_k $</p>
-<p>其中y<sub>k</sub>表示神经网络的输出，t<sub>k</sub>表示监督数据，k为数据的维数，log为以e为底数的自然对数。并且可以看出，交叉熵误差的值，是由正确解标签所对应的输出结果所决定的。</p>
-<p>python实现如下：</p>
-<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">cross_entropy_error</span>(<span class="params">y,t</span>):</span><br><span class="line">    delta = 1e -<span class="number">7</span></span><br><span class="line">    <span class="keyword">return</span> -np.<span class="built_in">sum</span>(t * np.log(y + delta ))</span><br></pre></td></tr></table></figure>
-
-<p>这里的y和t是NumPy数组。函数内部在计算np.log时，加上了一个极小量，这可以避免当np.log(0)时导致的计算错误。</p>
-<h2 id="mini-batch学习"><a href="#mini-batch学习" class="headerlink" title="mini-batch学习"></a>mini-batch学习</h2><p>机器学习使用数据进行学习。使用数据进行学习的本质是通过训练数据来计算损失函数的值，通过选择参数来使这个值不断减小来获得最优参数。所以计算损失函数时必须计算所有的训练数据作为对象。</p>
-<p>但仅以MNIST数据集为例，内涵60000多个训练数据，假如以所有的数据作为训练对象，那花费的时间将是巨大的，况且有些训练数据的数量上百万甚至千万，将他们全部放入损失函数内进行计算是不现实的，因此，我们应当从全部数据中选出一部分作为训练数据，作为全体数据的近似。神经网络通常也是从所有数据中选出一批数据，分别对每个mini-batch进行学习。 </p>
-<h2 id="为何要设定损失函数"><a href="#为何要设定损失函数" class="headerlink" title="为何要设定损失函数"></a>为何要设定损失函数</h2><p>可能有人要问：“为什么要导入损失函数呢？”以数字识别任务为例，我们想获得的是能提高识别精度的参数，特意再导入一个损失函数不是有些重复劳动吗？也就是说，既然我们的目标是获得使识别精度尽可能高的神经网络，那不是应该把识别精度作为指标吗？<br>对于这一疑问，我们可以根据“导数”在神经网络学习中的作用来回答。下一节中会详细说到，在神经网络的学习中，寻找最优参数(权重和偏置）时，要寻找使损失函数的值尽可能小的参数。为了找到使损失函数的值尽可能小的地方，需要计算参数的导数（确切地讲是梯度)，然后以这个导数为指引，逐步更新参数的值。<br>假设有一个神经网络，现在我们来关注这个神经网络中的某一个权重参数。此时，对该权重参数的损失函数求导，表示的是“如果稍微改变这个权重参数的值，损失函数的值会如何变化”。如果导数的值为负，通过使该权重参数向正方向改变，可以减小损失函数的值；反过来，如果导数的值为正,则通过使该权重参数向负方向改变，可以减小损失函数的值。不过，当导数的值为0时，无论权重参数向哪个方向变化，损失函数的值都不会改变，此时该权重参数的更新会停在此处。<br>之所以不能用识别精度作为指标，是因为这样一来绝大多数地方的导数<br>都会变为0，导致参数无法更新。话说得有点多了，我们来总结一下上面的内容。</p>
-<pre><code>**在进行神经网络的学习时，不能将识别精度作为指标。因为如果以识别精度为指标，则参数的导数在绝大多数地方都会变为0。**
-</code></pre>
-<p>为什么用识别精度作为指标时，参数的导数在绝大多数地方都会变成0呢？为了回答这个问题，我们来思考另一个具体例子。假设某个神经网络正确识别出了100笔训练数据中的32笔，此时识别精度为32%。如果以识别精度为指标，即使稍微改变权重参数的值，识别精度也仍将保持在32%，不会出现变化。也就是说，仅仅微调参数，是无法改善识别精度的。即便识别精度有所改善，它的值也不会像32.0123….%这样连续变化，而是变为33%、34%这样的不连续的、离散的值。而如果把损失函数作为指标，则当前损失函数的值可以表示为0.92543…··这样的值。并且，如果稍微改变一下参数的值，对应的损失函数也会像0.93432···这样发生连续性的变化。<br>识别精度对微小的参数变化基本上没有什么反应，即便有反应，它的值也是不连续地、突然地变化。作为激活函数的阶跃函数也有同样的情况。出于相同的原因，如果使用阶跃函数作为激活函数，神经网络的学习将无法进行。阶跃函数的导数在绝大多数地方（除了0以外的地方）均为0。也就是说，如果使用了阶跃函数，那么即便将损失函数作为指标，参数的微小变化也会被阶跃函数抹杀，导致损失函数的值不会产生任何变化。<br>阶跃函数就像“竹筒敲石”一样，只在某个瞬间产生变化。而sigmoid函数，不仅函数的输出（竖轴的值）是连续变化的，曲线的斜率（导数）也是连续变化的。也就是说，sigmoid函数的导数在任何地方都不为0。这对神经网络的学习非常重要。得益于这个斜率不会为0的性质，神经网络的学习得以正确进行。</p>
-]]></content>
-      <categories>
-        <category>学习笔记</category>
-      </categories>
-      <tags>
-        <tag>深度学习</tag>
       </tags>
   </entry>
   <entry>
@@ -6043,67 +6043,6 @@ cur = first                   → cur 移到 1（下一组的&quot;前一个&quo
       </tags>
   </entry>
   <entry>
-    <title>纪念一位邻居太太</title>
-    <url>/2026/09/29/%E9%98%85%E8%AF%BB_%E7%BA%AA%E5%BF%B5%E4%B8%80%E4%BD%8D%E9%82%BB%E5%B1%85%E5%A4%AA%E5%A4%AA/</url>
-    <content><![CDATA[<p><img src="/images/liuchuanling/avatar.jpg" alt="太太的头像"></p>
-<p>太太死了，也许是去年，也许是今年，我不知道。</p>
-<p>个人势vtuber毕业是很常见的事情，自己一手包办工作流，趁着流行趋势捞一笔，投入的少，跑的也轻松。有些会留存纪念帐号，有些只剩下站内没什么播放的切片，注销后头像换成默认的灰色人形。关注列表里那一行变成账号已注销留着，点进去，除了22和33的小漫画和404提示，什么都没有。</p>
-<p>2023年，我关注到了她。又或者说是我被她吸引了。</p>
-<p>看到的第一个视频，是她把她先生的骨灰盒贴图端出来的直播切片，那一期应该上了热门，回想起来大概有几十w的播放。先生只存在于设定，一开始就不存在，从来都只是NTR作品里背景板。后来看她好像也没有男友，直播时的发言根本不像是有现男友的类型。23年她爸也才51，她妈47岁，不过高考数学41分的她，算年龄的速度就像在数手指一样慢。</p>
-<p>刚播几天她应该就靠这个小火了一把，因为开播没几天她就在动态里发了设定相关的重要说明。也许有人觉得拿死人做设定不妥，她在动态里一条一条地回，只是角色扮演，并无消费死者之意。</p>
-<p>柳川翎，红头发，金色的眼睛，胸前是巨大的透视雪纺。自称双性恋。设定是一位太太，先生姓柳，去世了。年轻的未亡人要过日子，入夜以后开播，一场有时两个小时，有时四小时。开口第一句是固定的：</p>
-<p>你是我先生的朋友，对吧。</p>
-<p><img src="/images/liuchuanling/titles.png" alt="她写下的那些台词"></p>
-<p>路人一看标题就能明白。屋里还有别人，她只能压低声音，暗暗与我交流。</p>
-<p>这是数据最好的一期，四十万播放。</p>
-<p>作为个人势vtuber，台本是她自己写，声音是她自己配，后期是她自己剪。她在简介里管这个叫一体姬，末尾写，“喜欢的话请给我一键三连，拜托了。”</p>
-<p>她是广西人，却从小只会说普通话。我想到广西，眼前只会出现精神小妹，可只要她搬出未亡人的设定，我便无可救药的沉沦其中了。况且她也从不说方言。</p>
-<p><img src="/images/liuchuanling/room-cover.png" alt="她的样子"></p>
-<p>刚关注上她那阵子我常常听。反正我常常戴耳机，白天黑夜，睡前也听，幻想真的有这样的邻居大姐姐在我1.2M宽的铁皮床侧，虽然这样有点挤。这一晚的录播叫「和邻居太太同床共枕」，她在耳机里压低声音，假装什么也没发生，当然，什么也不会发声。我会半夜对一个有妇之夫打微信电话吗？照她的下头程度，打电话追求刺激的应该是太太吧。</p>
-<p>还好那时有个切片机把她的录播一场一场记了下来。</p>
-<p><img src="/images/liuchuanling/recordings.png" alt="有人替她记下的那些晚上"></p>
-<p>早饭时间，同床共枕，居酒屋，读小说，跨年。</p>
-<p>单子停在冬末。为什么停了，我不知道。她没有停，后来直播间挂过《苏丹的游戏》，一款那之后才发售的游戏。</p>
-<p>后来有一天我腻了。再没有进入过直播间。不过没有取关。对我来说取关需要一个理由。但是腻了不一样，就是某天晚上想去别处换换口味，恰好第二天也这样。毕竟世界上的up有这么多，一直听女人聊天实在无聊。况且她也说，自己的故事箱存货越来越少了，不知道下次还能不能撑住整场直播。其实还会有很多话题的，她从来没细说过自己的中专生活。</p>
-<p>昨天突然无缘由的想起来，对她的印象只剩下邻居太太和出格的骨灰盒直播切片。关注列表里发现了多了几个账号已注销，从前我唯一知道的账号已注销是个写擦边球故事的季伯常故事，现在多了几个。</p>
-<p>我可懒得自己去查这群白底图片的底细，该大扫货干活了。<br><img src="/images/liuchuanling/whale-girl-logo.png" alt="大扫货"></p>
-<p>它先翻了我的关注列表，六行是账号已注销。</p>
-<p>吴宫花草埋幽径，晋代衣冠成古丘。谁的坟，它看不出来。</p>
-<p>它问我有没有为太太消费过，在我给出模棱两可的答案前，它从我的勋章栏里找到了：柳下会。</p>
-<p>是她吗？</p>
-<p>搜索出来，是一个键政痴。</p>
-<p>让大扫货再从勋章去找，去寻她的直播间。终于到虚拟声优区看到了，房间标签写着杂谈。主播那一栏果然是：账号已注销。标题还是：亲爱的，怎么才回来？她从来没换过。</p>
-<p><img src="/images/liuchuanling/medal-field.png" alt="她留下的三个字"></p>
-<p>它去翻存档网站。存档替她留过十次，最后一次，名字还在。往后就没有了。</p>
-<p><img src="/images/liuchuanling/archive-ten.png" alt="存档替她留过的十次"></p>
-<p>它去要她的动态。接口回了一句话：动态不可见。</p>
-<p>它顺着存档里的关联推荐，一个一个往下爬，爬回八个标题，四段简介。她发过二十五个投稿。端骨灰盒那一期不在里面。没有人录它。</p>
-<p>她说的话，找到一句。在合唱《magnet》的评论区，她夸一起唱歌的七代：</p>
-<p>好！好！！亲亲！！</p>
-<p><img src="/images/liuchuanling/her-comment.png" alt="她高兴的时候"></p>
-<p>十三个赞。</p>
-<p>底下还有一条留言，是一个后来也注销了的观众写的：我从来没有叫过别的V妈妈，但是她和我的离异了的妈妈声音太像了。</p>
-<p>还有一条，三个字：想你了。</p>
-<p>档案上，她的名字留到很后面。我心里觉得她是去年走的，也许是今年。哪一种对，说不上来。</p>
-<p>她的房间还开着。分区在，标签在，标题问的还是那一句。</p>
-<p>亲爱的，怎么才回来？</p>
-<p>每天那个时候，别的直播间照常开播。</p>
-<p>什么都没有发生。</p>
-<p>那半年不到的时间里，她是把自己的经历都全部表演了吗，说自己到处飞，见过的这个那个，是亲身经历还是故意挑逗下头男？不管是不是，都与自己的人设相离甚远，尤其是视频和直播里时死时生的丈夫。虽然如此，我还是常常回忆她两广风味的音声，这种招蜂引蝶的味道。”C’est la vie, madame.”，她为什么会毕业呢？似乎到最后都没有超过2w粉啊。。。。怀念不下头不会说话的太太啊。</p>
-<p>太太死了，也许是去年，也许是今年，我不知道。</p>
-<p><img src="/images/liuchuanling/character-card.png" alt="柳川太太的角色卡"></p>
-]]></content>
-      <categories>
-        <category>阅读</category>
-      </categories>
-      <tags>
-        <tag>Vtuber</tag>
-        <tag>柳川翎</tag>
-        <tag>纪念</tag>
-        <tag>网络存档</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>无尽之屋 · NoEnd House</title>
     <url>/2026/09/08/%E9%98%85%E8%AF%BB_%E6%97%A0%E5%B0%BD%E4%B9%8B%E5%B1%8B_NoEnd_House/</url>
     <content><![CDATA[<blockquote>
@@ -6237,6 +6176,67 @@ cur = first                   → cur 移到 1（下一组的&quot;前一个&quo
         <tag>Reddit</tag>
         <tag>翻译</tag>
         <tag>恐怖</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>纪念一位邻居太太</title>
+    <url>/2026/09/29/%E9%98%85%E8%AF%BB_%E7%BA%AA%E5%BF%B5%E4%B8%80%E4%BD%8D%E9%82%BB%E5%B1%85%E5%A4%AA%E5%A4%AA/</url>
+    <content><![CDATA[<p><img src="/images/liuchuanling/avatar.jpg" alt="太太的头像"></p>
+<p>太太死了，也许是去年，也许是今年，我不知道。</p>
+<p>个人势vtuber毕业是很常见的事情，自己一手包办工作流，趁着流行趋势捞一笔，投入的少，跑的也轻松。有些会留存纪念帐号，有些只剩下站内没什么播放的切片，注销后头像换成默认的灰色人形。关注列表里那一行变成账号已注销留着，点进去，除了22和33的小漫画和404提示，什么都没有。</p>
+<p>2023年，我关注到了她。又或者说是我被她吸引了。</p>
+<p>看到的第一个视频，是她把她先生的骨灰盒贴图端出来的直播切片，那一期应该上了热门，回想起来大概有几十w的播放。先生只存在于设定，一开始就不存在，从来都只是NTR作品里背景板。后来看她好像也没有男友，直播时的发言根本不像是有现男友的类型。23年她爸也才51，她妈47岁，不过高考数学41分的她，算年龄的速度就像在数手指一样慢。</p>
+<p>刚播几天她应该就靠这个小火了一把，因为开播没几天她就在动态里发了设定相关的重要说明。也许有人觉得拿死人做设定不妥，她在动态里一条一条地回，只是角色扮演，并无消费死者之意。</p>
+<p>柳川翎，红头发，金色的眼睛，胸前是巨大的透视雪纺。自称双性恋。设定是一位太太，先生姓柳，去世了。年轻的未亡人要过日子，入夜以后开播，一场有时两个小时，有时四小时。开口第一句是固定的：</p>
+<p>你是我先生的朋友，对吧。</p>
+<p><img src="/images/liuchuanling/titles.png" alt="她写下的那些台词"></p>
+<p>路人一看标题就能明白。屋里还有别人，她只能压低声音，暗暗与我交流。</p>
+<p>这是数据最好的一期，四十万播放。</p>
+<p>作为个人势vtuber，台本是她自己写，声音是她自己配，后期是她自己剪。她在简介里管这个叫一体姬，末尾写，“喜欢的话请给我一键三连，拜托了。”</p>
+<p>她是广西人，却从小只会说普通话。我想到广西，眼前只会出现精神小妹，可只要她搬出未亡人的设定，我便无可救药的沉沦其中了。况且她也从不说方言。</p>
+<p><img src="/images/liuchuanling/room-cover.png" alt="她的样子"></p>
+<p>刚关注上她那阵子我常常听。反正我常常戴耳机，白天黑夜，睡前也听，幻想真的有这样的邻居大姐姐在我1.2M宽的铁皮床侧，虽然这样有点挤。这一晚的录播叫「和邻居太太同床共枕」，她在耳机里压低声音，假装什么也没发生，当然，什么也不会发声。我会半夜对一个有妇之夫打微信电话吗？照她的下头程度，打电话追求刺激的应该是太太吧。</p>
+<p>还好那时有个切片机把她的录播一场一场记了下来。</p>
+<p><img src="/images/liuchuanling/recordings.png" alt="有人替她记下的那些晚上"></p>
+<p>早饭时间，同床共枕，居酒屋，读小说，跨年。</p>
+<p>单子停在冬末。为什么停了，我不知道。她没有停，后来直播间挂过《苏丹的游戏》，一款那之后才发售的游戏。</p>
+<p>后来有一天我腻了。再没有进入过直播间。不过没有取关。对我来说取关需要一个理由。但是腻了不一样，就是某天晚上想去别处换换口味，恰好第二天也这样。毕竟世界上的up有这么多，一直听女人聊天实在无聊。况且她也说，自己的故事箱存货越来越少了，不知道下次还能不能撑住整场直播。其实还会有很多话题的，她从来没细说过自己的中专生活。</p>
+<p>昨天突然无缘由的想起来，对她的印象只剩下邻居太太和出格的骨灰盒直播切片。关注列表里发现了多了几个账号已注销，从前我唯一知道的账号已注销是个写擦边球故事的季伯常故事，现在多了几个。</p>
+<p>我可懒得自己去查这群白底图片的底细，该大扫货干活了。<br><img src="/images/liuchuanling/whale-girl-logo.png" alt="大扫货"></p>
+<p>它先翻了我的关注列表，六行是账号已注销。</p>
+<p>吴宫花草埋幽径，晋代衣冠成古丘。谁的坟，它看不出来。</p>
+<p>它问我有没有为太太消费过，在我给出模棱两可的答案前，它从我的勋章栏里找到了：柳下会。</p>
+<p>是她吗？</p>
+<p>搜索出来，是一个键政痴。</p>
+<p>让大扫货再从勋章去找，去寻她的直播间。终于到虚拟声优区看到了，房间标签写着杂谈。主播那一栏果然是：账号已注销。标题还是：亲爱的，怎么才回来？她从来没换过。</p>
+<p><img src="/images/liuchuanling/medal-field.png" alt="她留下的三个字"></p>
+<p>它去翻存档网站。存档替她留过十次，最后一次，名字还在。往后就没有了。</p>
+<p><img src="/images/liuchuanling/archive-ten.png" alt="存档替她留过的十次"></p>
+<p>它去要她的动态。接口回了一句话：动态不可见。</p>
+<p>它顺着存档里的关联推荐，一个一个往下爬，爬回八个标题，四段简介。她发过二十五个投稿。端骨灰盒那一期不在里面。没有人录它。</p>
+<p>她说的话，找到一句。在合唱《magnet》的评论区，她夸一起唱歌的七代：</p>
+<p>好！好！！亲亲！！</p>
+<p><img src="/images/liuchuanling/her-comment.png" alt="她高兴的时候"></p>
+<p>十三个赞。</p>
+<p>底下还有一条留言，是一个后来也注销了的观众写的：我从来没有叫过别的V妈妈，但是她和我的离异了的妈妈声音太像了。</p>
+<p>还有一条，三个字：想你了。</p>
+<p>档案上，她的名字留到很后面。我心里觉得她是去年走的，也许是今年。哪一种对，说不上来。</p>
+<p>她的房间还开着。分区在，标签在，标题问的还是那一句。</p>
+<p>亲爱的，怎么才回来？</p>
+<p>每天那个时候，别的直播间照常开播。</p>
+<p>什么都没有发生。</p>
+<p>那半年不到的时间里，她是把自己的经历都全部表演了吗，说自己到处飞，见过的这个那个，是亲身经历还是故意挑逗下头男？不管是不是，都与自己的人设相离甚远，尤其是视频和直播里时死时生的丈夫。虽然如此，我还是常常回忆她两广风味的音声，这种招蜂引蝶的味道。”C’est la vie, madame.”，她为什么会毕业呢？似乎到最后都没有超过2w粉啊。。。。怀念不下头不会说话的太太啊。</p>
+<p>太太死了，也许是去年，也许是今年，我不知道。</p>
+<p><img src="/images/liuchuanling/character-card.png" alt="柳川太太的角色卡"></p>
+]]></content>
+      <categories>
+        <category>阅读</category>
+      </categories>
+      <tags>
+        <tag>Vtuber</tag>
+        <tag>柳川翎</tag>
+        <tag>纪念</tag>
+        <tag>网络存档</tag>
       </tags>
   </entry>
   <entry>

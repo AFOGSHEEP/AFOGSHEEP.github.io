@@ -353,7 +353,6 @@
         var echo = document.querySelector('.echo-switch');
         if (echo) {
           var ceramic = s === 'porcelain';
-          echo.querySelector('span').textContent = ceramic ? '素瓷 · 晓梦' : '鲸蓝 · 暮声';
           echo.title = ceramic ? '切换到鲸蓝 · 暮声' : '切换到素瓷 · 晓梦';
           echo.setAttribute('aria-label', echo.title);
           echo.removeAttribute('aria-pressed');
