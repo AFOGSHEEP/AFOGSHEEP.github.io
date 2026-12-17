@@ -110,8 +110,43 @@ html:root.dark {--link:rgb(var(--fa-rgb-300))}
 html:root .journal-bar button[aria-pressed=true] {color:var(--link)}
 html:root .shelf-row small,html:root main .topic-grid a > div:first-child,
 html:root main .tag-group-icon {background:rgb(var(--fa-rgb-500)/.10);color:var(--link)}
-html:root .echo-switch {letter-spacing:.025em}
-@media(max-width:1080px) and (min-width:768px), (max-width:385px) {
-  html:root .echo-switch svg {display:none}
-  html:root .echo-switch {padding-inline:7px;font-size:12px}
+html:root .echo-switch {width:46px;height:38px;padding:0;justify-content:center;flex:none}
+html:root .echo-switch svg {display:block;width:30px;height:20px}
+html:root .echo-switch:hover {background:var(--wash);border-color:var(--echo)}
+html:root .echo-switch:focus-visible {outline:2px solid var(--echo);outline-offset:3px}
+
+/* Keep the mist behind the journal and retain the paper wash without WebGL. */
+html body {isolation:isolate}
+body::before {z-index:-1}
+body .ambient-bg {background:transparent;opacity:.72}
+body .ambient-bg :is(.ambient-grain,.ambient-blob) {display:none}
+#avatar-pop-card {
+  --fa-gold:var(--fa-rgb-500);
+  --fa-ink-2:var(--ink);--fa-muted-dark:var(--quiet);
+  --tint:color-mix(in srgb,var(--echo) 9%,transparent);
+  max-width:calc(100vw - 36px);max-height:calc(100dvh - 86px);overflow:auto;
+  background:radial-gradient(ellipse at 100% 0,var(--wash),transparent 52%),color-mix(in srgb,var(--panel) 25%,var(--paper));
+  border:1px solid var(--rule);border-radius:20px;color:var(--ink);
+  box-shadow:0 18px 48px -16px #08163155,inset 0 1px #ffffff26;
+  & .avatar-pop-name {color:var(--ink);letter-spacing:.08em}
+  & :is(.avatar-pop-recent-title,.avatar-pop-stats b,.avatar-pop-pin) {color:var(--echo)}
+  & .avatar-pop-quote {background:var(--tint);color:var(--quiet);border-left:2px solid var(--rose)}
+  & .avatar-pop-visit {color:var(--quiet)}
+  & .avatar-pop-link {background:transparent;border:1px solid var(--rule);color:var(--ink);box-shadow:none}
+  & :is(.avatar-pop-post,.avatar-pop-link):hover {background:var(--tint);color:var(--echo);border-color:var(--echo)}
+  & .avatar-pop-link-primary {background:var(--echo);color:var(--paper);border-color:transparent}
+  & .avatar-pop-cell {box-shadow:none}
+  & .avatar-pop-cell.h0 {background:var(--tint)}
 }
+html[data-style=porcelain] #avatar-pop-card {
+  border-radius:5px;border-top:3px solid var(--echo);
+  background:linear-gradient(145deg,var(--wash),transparent 42%),var(--paper);
+  & :is(.avatar-pop-link,.avatar-pop-quote,.avatar-pop-post) {border-radius:3px}
+  & :is(.avatar-pop-name,.avatar-pop-quote,.avatar-pop-recent-title) {font-family:var(--song)}
+}
+#nav-avatar-btn:is(:hover,:focus-visible,.active) .nav-avatar-img {
+  box-shadow:0 0 0 2px var(--echo),0 0 0 6px color-mix(in srgb,var(--echo) 16%,transparent),0 6px 16px #0c15282b
+}
+nav:has(#avatar-pop-card.open) {z-index:110}
+nav:has(#avatar-pop-card.open) #nav-progress {visibility:hidden}
+#avatar-pop-card .avatar-pop-visit {background:var(--tint);border-color:var(--rule)}

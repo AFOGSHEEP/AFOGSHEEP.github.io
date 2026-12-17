@@ -139,7 +139,7 @@ background:
   # ambient：Anthropic 风格暖色晕染（WebGL 流动暖色 + 光照层次 + 全站磨砂过渡边）
   # dust：纸上尘光 —— 暖调渐层 + 陶土光晕 + 呼吸浮尘粒子（Anthropic 暖极简，颜色自动跟随双风格×明暗）
   # ambient（旧）：纯 CSS 暖调渐层环境光（零网络请求、零 JS）
-  type: static  # ambient | dust | slideshow | image | static | gradient | canvas | three
+  type: ambient  # ambient | dust | slideshow | image | static | gradient | canvas | three
   # ambient 模式细化配置
   ambient:
     flow: true           # WebGL 暖色晕染(中频噪声+强域扭曲交织, 无大面积色滩 + 右上象牙主光/边缘遮蔽;false = 冻结单帧,无 WebGL 时自动回退 CSS 光斑)
